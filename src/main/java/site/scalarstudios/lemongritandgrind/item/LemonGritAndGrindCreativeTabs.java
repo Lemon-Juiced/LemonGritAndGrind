@@ -1,0 +1,47 @@
+package site.scalarstudios.lemongritandgrind.item;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import site.scalarstudios.lemongritandgrind.LemonGritAndGrind;
+import site.scalarstudios.lemongritandgrind.block.LemonGritAndGrindBlocks;
+import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConfig;
+
+public class LemonGritAndGrindCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, LemonGritAndGrind.MODID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LEMON_GRIT_AND_GRIND_TAB = CREATIVE_MODE_TABS.register("lemon_grit_and_grind", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.lemongritandgrind"))
+            .icon(() -> new ItemStack(LemonGritAndGrindItems.TIN_INGOT.get()))
+            .build());
+
+    public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTab() == LEMON_GRIT_AND_GRIND_TAB.get()) {
+            if (LemonGritAndGrindConfig.TIN_ENABLED.getAsBoolean()) {
+                event.accept(LemonGritAndGrindBlocks.TIN_ORE.get());
+                event.accept(LemonGritAndGrindBlocks.DEEPSLATE_TIN_ORE.get());
+                event.accept(LemonGritAndGrindBlocks.RAW_TIN_BLOCK.get());
+                event.accept(LemonGritAndGrindBlocks.TIN_BLOCK.get());
+                event.accept(LemonGritAndGrindItems.RAW_TIN.get());
+                event.accept(LemonGritAndGrindItems.TIN_INGOT.get());
+            }
+            if (LemonGritAndGrindConfig.MANGANESE_ENABLED.getAsBoolean()) {
+                event.accept(LemonGritAndGrindBlocks.MANGANESE_ORE.get());
+                event.accept(LemonGritAndGrindBlocks.DEEPSLATE_MANGANESE_ORE.get());
+                event.accept(LemonGritAndGrindBlocks.RAW_MANGANESE_BLOCK.get());
+                event.accept(LemonGritAndGrindBlocks.MANGANESE_BLOCK.get());
+                event.accept(LemonGritAndGrindItems.RAW_MANGANESE.get());
+                event.accept(LemonGritAndGrindItems.MANGANESE_INGOT.get());
+            }
+        }
+    }
+
+    public static void register(IEventBus eventBus) {
+        CREATIVE_MODE_TABS.register(eventBus);
+    }
+}

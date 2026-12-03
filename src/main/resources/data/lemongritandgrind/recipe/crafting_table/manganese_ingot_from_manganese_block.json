@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lemongritandgrind:manganese_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "lemongritandgrind:manganese_ingot"
+  }
+}

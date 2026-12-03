@@ -1,2 +1,15 @@
 {
+  "itemGroup.lemongritandgrind": "Lemon Grit and Grind",
+  "item.lemongritandgrind.raw_tin": "Raw Tin",
+  "item.lemongritandgrind.raw_manganese": "Raw Manganese",
+  "item.lemongritandgrind.tin_ingot": "Tin Ingot",
+  "item.lemongritandgrind.manganese_ingot": "Manganese Ingot",
+  "block.lemongritandgrind.tin_ore": "Tin Ore",
+  "block.lemongritandgrind.deepslate_tin_ore": "Deepslate Tin Ore",
+  "block.lemongritandgrind.raw_tin_block": "Raw Tin Block",
+  "block.lemongritandgrind.tin_block": "Tin Block",
+  "block.lemongritandgrind.manganese_ore": "Manganese Ore",
+  "block.lemongritandgrind.deepslate_manganese_ore": "Deepslate Manganese Ore",
+  "block.lemongritandgrind.raw_manganese_block": "Raw Manganese Block",
+  "block.lemongritandgrind.manganese_block": "Manganese Block"
 }

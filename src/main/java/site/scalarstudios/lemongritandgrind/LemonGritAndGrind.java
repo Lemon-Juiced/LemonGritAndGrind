@@ -3,7 +3,13 @@ package site.scalarstudios.lemongritandgrind;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import site.scalarstudios.lemongritandgrind.block.LemonGritAndGrindBlocks;
+import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConditions;
+import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConfig;
+import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindCreativeTabs;
+import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindItems;
 
 @Mod(LemonGritAndGrind.MODID)
 public class LemonGritAndGrind {
@@ -11,6 +17,18 @@ public class LemonGritAndGrind {
 
     public LemonGritAndGrind(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+
+        // Startup config, read before datapacks load so it can turn ore generation off
+        modContainer.registerConfig(ModConfig.Type.STARTUP, LemonGritAndGrindConfig.SPEC);
+
+        // Register Blocks, Items and Conditions
+        LemonGritAndGrindBlocks.register(modEventBus);
+        LemonGritAndGrindItems.register(modEventBus);
+        LemonGritAndGrindConditions.register(modEventBus);
+
+        // Register Creative Tabs
+        LemonGritAndGrindCreativeTabs.register(modEventBus);
+        modEventBus.addListener(LemonGritAndGrindCreativeTabs::registerTabs);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}

@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lemongritandgrind:ore_enabled",
+      "ore": "manganese"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "lemongritandgrind:ore_manganese",
+  "step": "underground_ores"
+}

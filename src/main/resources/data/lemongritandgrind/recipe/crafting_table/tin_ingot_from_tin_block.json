@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lemongritandgrind:tin_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "lemongritandgrind:tin_ingot"
+  }
+}

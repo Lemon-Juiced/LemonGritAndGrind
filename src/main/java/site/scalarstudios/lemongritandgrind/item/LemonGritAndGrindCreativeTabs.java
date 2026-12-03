@@ -17,7 +17,7 @@ public class LemonGritAndGrindCreativeTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LEMON_GRIT_AND_GRIND_TAB = CREATIVE_MODE_TABS.register("lemon_grit_and_grind", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.lemongritandgrind"))
-            .icon(() -> new ItemStack(LemonGritAndGrindItems.TIN_INGOT.get()))
+            .icon(() -> new ItemStack(LemonGritAndGrindItems.BRONZE_INGOT.get()))
             .build());
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
@@ -38,6 +38,10 @@ public class LemonGritAndGrindCreativeTabs {
                 event.accept(LemonGritAndGrindItems.RAW_MANGANESE.get());
                 event.accept(LemonGritAndGrindItems.MANGANESE_INGOT.get());
             }
+            event.accept(LemonGritAndGrindItems.BRONZE_ALLOY.get());
+            event.accept(LemonGritAndGrindItems.BRONZE_INGOT.get());
+            event.accept(LemonGritAndGrindItems.STEEL_ALLOY.get());
+            event.accept(LemonGritAndGrindItems.STEEL_INGOT.get());
         }
     }
 

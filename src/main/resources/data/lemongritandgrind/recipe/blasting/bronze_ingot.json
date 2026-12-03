@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "lemongritandgrind:bronze_alloy",
+  "result": {
+    "id": "lemongritandgrind:bronze_ingot"
+  }
+}

@@ -17,6 +17,12 @@ public class LemonGritAndGrindItems {
     public static final DeferredItem<Item> RAW_MANGANESE = ITEMS.registerSimpleItem("raw_manganese");
     public static final DeferredItem<Item> MANGANESE_INGOT = ITEMS.registerSimpleItem("manganese_ingot");
 
+    // Alloys for the Bronze and Steel heads, crafted from their metals and then blasted into ingots
+    public static final DeferredItem<Item> BRONZE_ALLOY = ITEMS.registerSimpleItem("bronze_alloy");
+    public static final DeferredItem<Item> BRONZE_INGOT = ITEMS.registerSimpleItem("bronze_ingot");
+    public static final DeferredItem<Item> STEEL_ALLOY = ITEMS.registerSimpleItem("steel_alloy");
+    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerSimpleItem("steel_ingot");
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

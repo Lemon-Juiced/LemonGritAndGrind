@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:hoe_pattern",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:copper_hoe_head"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:spear_pattern",
+    "#minecraft:copper_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:copper_spear_head"
+  }
+}

@@ -18,6 +18,12 @@ public class LemonGritAndGrindItems {
     // moves up a head at a time at the Tool Forge
     public static final Map<ToolType, Map<ToolHead, DeferredItem<HeadedToolItem>>> TOOLS = registerTools();
 
+    // Tool Heads, one for each tool and each step up from Flint (such as copper_pickaxe_head), each fitting only its own tool
+    public static final Map<ToolType, Map<ToolHead, DeferredItem<ToolHeadItem>>> TOOL_HEADS = registerToolHeads();
+
+    // Tool Patterns, one for each tool, used to craft its heads and given back each time
+    public static final Map<ToolType, DeferredItem<ToolPatternItem>> TOOL_PATTERNS = registerToolPatterns();
+
     // Tin, smelted from Tin Ore and alloyed with copper into bronze
     public static final DeferredItem<Item> RAW_TIN = ITEMS.registerSimpleItem("raw_tin");
     public static final DeferredItem<Item> TIN_INGOT = ITEMS.registerSimpleItem("tin_ingot");
@@ -51,6 +57,31 @@ public class LemonGritAndGrindItems {
             tools.put(type, byHead);
         }
         return tools;
+    }
+
+    private static Map<ToolType, Map<ToolHead, DeferredItem<ToolHeadItem>>> registerToolHeads() {
+        Map<ToolType, Map<ToolHead, DeferredItem<ToolHeadItem>>> heads = new EnumMap<>(ToolType.class);
+        for (ToolType type : ToolType.values()) {
+            Map<ToolHead, DeferredItem<ToolHeadItem>> byHead = new EnumMap<>(ToolHead.class);
+            for (ToolHead head : ToolHead.values()) {
+                if (head == ToolHead.FLINT) {
+                    continue;
+                }
+                byHead.put(head, ITEMS.registerItem(head.getName() + "_" + type.getName() + "_head",
+                        properties -> new ToolHeadItem(type, head, properties),
+                        () -> head == ToolHead.NETHERITE ? new Item.Properties().fireResistant() : new Item.Properties()));
+            }
+            heads.put(type, byHead);
+        }
+        return heads;
+    }
+
+    private static Map<ToolType, DeferredItem<ToolPatternItem>> registerToolPatterns() {
+        Map<ToolType, DeferredItem<ToolPatternItem>> patterns = new EnumMap<>(ToolType.class);
+        for (ToolType type : ToolType.values()) {
+            patterns.put(type, ITEMS.registerItem(type.getName() + "_pattern", properties -> new ToolPatternItem(type, properties)));
+        }
+        return patterns;
     }
 
     public static void register(IEventBus eventBus) {

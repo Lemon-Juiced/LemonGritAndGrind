@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:hoe_pattern",
+    "#c:ingots/steel",
+    "#c:ingots/steel"
+  ],
+  "result": {
+    "id": "lemongritandgrind:steel_hoe_head"
+  }
+}

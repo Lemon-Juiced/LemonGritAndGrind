@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:pickaxe_pattern",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:copper_pickaxe_head"
+  }
+}

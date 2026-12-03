@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:shovel_pattern",
+    "#c:ingots/bronze"
+  ],
+  "result": {
+    "id": "lemongritandgrind:bronze_shovel_head"
+  }
+}

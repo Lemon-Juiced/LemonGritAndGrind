@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:shovel_pattern",
+    "#minecraft:iron_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:iron_shovel_head"
+  }
+}

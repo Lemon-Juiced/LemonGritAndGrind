@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:spear_pattern",
+    "#c:ingots/steel"
+  ],
+  "result": {
+    "id": "lemongritandgrind:steel_spear_head"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:sword_pattern",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:copper_sword_head"
+  }
+}

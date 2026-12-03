@@ -27,10 +27,18 @@ public class LemonGritAndGrindCreativeTabs {
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == LEMON_GRIT_AND_GRIND_TAB.get()) {
+            for (ToolType type : ToolType.values()) {
+                event.accept(LemonGritAndGrindItems.TOOL_PATTERNS.get(type).get());
+            }
             // Every tool with every head, so the heads can be tried without levelling a tool first
             for (Map<ToolHead, DeferredItem<HeadedToolItem>> tools : LemonGritAndGrindItems.TOOLS.values()) {
                 for (DeferredItem<HeadedToolItem> tool : tools.values()) {
                     event.accept(tool.get());
+                }
+            }
+            for (Map<ToolHead, DeferredItem<ToolHeadItem>> heads : LemonGritAndGrindItems.TOOL_HEADS.values()) {
+                for (DeferredItem<ToolHeadItem> head : heads.values()) {
+                    event.accept(head.get());
                 }
             }
             if (LemonGritAndGrindConfig.TIN_ENABLED.getAsBoolean()) {

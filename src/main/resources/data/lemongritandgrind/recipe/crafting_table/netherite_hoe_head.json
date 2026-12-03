@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:steel_hoe_head",
+    "#minecraft:netherite_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:netherite_hoe_head"
+  }
+}

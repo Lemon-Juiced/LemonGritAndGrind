@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:pickaxe_pattern",
+    "#minecraft:iron_tool_materials",
+    "#minecraft:iron_tool_materials",
+    "#minecraft:iron_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:iron_pickaxe_head"
+  }
+}

@@ -18,6 +18,14 @@ import java.util.function.Supplier;
 public class LemonGritAndGrindBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LemonGritAndGrind.MODID);
 
+    // Tool Forge, where a tool's head is swapped for the next one. Made from flint and planks, so it needs no metal
+    public static final DeferredBlock<ToolForgeBlock> TOOL_FORGE = registerBlock("tool_forge", ToolForgeBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.WOOD)
+            .instrument(NoteBlockInstrument.BASS)
+            .strength(2.5F)
+            .sound(SoundType.WOOD)
+            .ignitedByLava());
+
     // Tin Ore, found alongside copper and mined with a Copper head or better
     public static final DeferredBlock<Block> TIN_ORE = registerBlock("tin_ore", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.STONE)

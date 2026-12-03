@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/oak_planks",
+    "up": "lemongritandgrind:block/tool_forge_top",
+    "particle": "lemongritandgrind:block/tool_forge_front",
+    "north": "lemongritandgrind:block/tool_forge_front",
+    "south": "lemongritandgrind:block/tool_forge_front",
+    "east": "lemongritandgrind:block/tool_forge_side",
+    "west": "lemongritandgrind:block/tool_forge_side"
+  }
+}

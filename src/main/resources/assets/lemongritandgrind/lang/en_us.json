@@ -1,5 +1,6 @@
 {
   "itemGroup.lemongritandgrind": "Lemon Grit and Grind",
+  "container.lemongritandgrind.tool_forge": "Tool Forge",
   "item.lemongritandgrind.pickaxe_pattern": "Pickaxe Pattern",
   "item.lemongritandgrind.flint_pickaxe": "Flint Pickaxe",
   "item.lemongritandgrind.copper_pickaxe": "Copper Pickaxe",
@@ -86,6 +87,7 @@
   "item.lemongritandgrind.bronze_ingot": "Bronze Ingot",
   "item.lemongritandgrind.steel_alloy": "Steel Alloy",
   "item.lemongritandgrind.steel_ingot": "Steel Ingot",
+  "block.lemongritandgrind.tool_forge": "Tool Forge",
   "block.lemongritandgrind.tin_ore": "Tin Ore",
   "block.lemongritandgrind.deepslate_tin_ore": "Deepslate Tin Ore",
   "block.lemongritandgrind.raw_tin_block": "Raw Tin Block",

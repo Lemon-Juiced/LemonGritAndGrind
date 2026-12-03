@@ -11,6 +11,7 @@ import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConfig;
 import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindCreativeTabs;
 import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindItems;
 import site.scalarstudios.lemongritandgrind.item.component.LemonGritAndGrindComponents;
+import site.scalarstudios.lemongritandgrind.menu.LemonGritAndGrindMenuTypes;
 
 @Mod(LemonGritAndGrind.MODID)
 public class LemonGritAndGrind {
@@ -22,10 +23,11 @@ public class LemonGritAndGrind {
         // Startup config, read before datapacks load so it can turn ore generation off
         modContainer.registerConfig(ModConfig.Type.STARTUP, LemonGritAndGrindConfig.SPEC);
 
-        // Register Data Components, Blocks, Items and Conditions
+        // Register Data Components, Blocks, Items, Menus and Conditions
         LemonGritAndGrindComponents.register(modEventBus);
         LemonGritAndGrindBlocks.register(modEventBus);
         LemonGritAndGrindItems.register(modEventBus);
+        LemonGritAndGrindMenuTypes.register(modEventBus);
         LemonGritAndGrindConditions.register(modEventBus);
 
         // Register Creative Tabs

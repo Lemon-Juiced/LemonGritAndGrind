@@ -27,6 +27,7 @@ public class LemonGritAndGrindCreativeTabs {
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == LEMON_GRIT_AND_GRIND_TAB.get()) {
+            event.accept(LemonGritAndGrindBlocks.TOOL_FORGE.get());
             for (ToolType type : ToolType.values()) {
                 event.accept(LemonGritAndGrindItems.TOOL_PATTERNS.get(type).get());
             }

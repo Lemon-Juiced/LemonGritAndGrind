@@ -25,9 +25,10 @@ import java.util.List;
 /**
  * Modifiers are enchantments that tools gain by levelling up instead of at an enchanting table. Each level up rolls one
  * from the lemongritandgrind:modifiers enchantment tag: either a new modifier at level I, or one more level of a modifier
- * the tool already has, up to the enchantment's max level. Rolls are weighted by each enchantment's vanilla weight, so
- * Mending is rare and Efficiency is common, and a new modifier must be compatible with the ones the tool has, so a tool
- * never gets both Sharpness and Smite, or Fortune and Silk Touch.
+ * the tool already has, up to its max level. A modifier with more than one level can go past its vanilla max, up to the
+ * level set in {@link ModifierConfig}, so a tool can reach Sharpness VI or Efficiency X. Rolls are weighted by each
+ * enchantment's vanilla weight, so Mending is rare and Efficiency is common, and a new modifier must be compatible with
+ * the ones the tool has, so a tool never gets both Sharpness and Smite, or Fortune and Silk Touch.
  * <p>
  * At the Tool Forge the player can switch a modifier off. It moves to the tool's switched_off_modifiers component,
  * keeping its level: it does nothing there, never rolls again, and no longer blocks the modifiers it clashes with. It
@@ -114,7 +115,7 @@ public class Modifiers {
             }
             int currentLevel = current.getLevel(modifier);
             boolean canGain = currentLevel > 0
-                    ? currentLevel < enchantment.getMaxLevel()
+                    ? currentLevel < ModifierConfig.maxLevel(enchantment)
                     : EnchantmentHelper.isEnchantmentCompatible(current.keySet(), modifier);
             if (canGain) {
                 candidates.add(modifier);

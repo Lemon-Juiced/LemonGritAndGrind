@@ -37,6 +37,14 @@ public class ModifierConfig {
             )
             .defineList("disabledModifiers", List.of(), () -> "minecraft:mending", value -> value instanceof String);
 
+    public static final ModConfigSpec.IntValue MULTILEVEL_MAX_LEVEL = BUILDER
+            .comment(
+                    " The highest level a modifier that has more than one level, such as Sharpness or Efficiency, can reach",
+                    " on a tool, even past its usual max. A modifier whose usual max is already higher keeps that instead.",
+                    " Modifiers with only one level, such as Silk Touch or Mending, aren't changed."
+            )
+            .defineInRange("multilevelMaxLevel", 10, 1, 10);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     /**
@@ -57,5 +65,14 @@ public class ModifierConfig {
             case "minecraft:fire_aspect" -> FIRE_ASPECT.getAsBoolean();
             default -> !DISABLED.get().contains(id);
         };
+    }
+
+    /**
+     * @param modifier the modifier's enchantment
+     * @return the highest level tools can raise it to
+     */
+    public static int maxLevel(Enchantment modifier) {
+        int usual = modifier.getMaxLevel();
+        return usual > 1 ? Math.max(usual, MULTILEVEL_MAX_LEVEL.getAsInt()) : usual;
     }
 }

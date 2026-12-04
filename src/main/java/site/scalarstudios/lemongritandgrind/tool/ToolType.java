@@ -30,10 +30,19 @@ public enum ToolType {
     }
 
     /**
-     * @return whether the tool is a weapon, earning experience from fighting rather than from breaking blocks
+     * @return whether the tool earns experience from breaking blocks and its right-click action: every tool but the
+     * sword and spear
      */
-    public boolean isWeapon() {
-        return this == SWORD || this == SPEAR;
+    public boolean earnsFromBlocks() {
+        return this != SWORD && this != SPEAR;
+    }
+
+    /**
+     * @return whether the tool earns experience from hitting mobs: the sword and spear, and the axe, which is a weapon
+     * as much as a tool
+     */
+    public boolean earnsFromHits() {
+        return this == SWORD || this == SPEAR || this == AXE;
     }
 
     /**

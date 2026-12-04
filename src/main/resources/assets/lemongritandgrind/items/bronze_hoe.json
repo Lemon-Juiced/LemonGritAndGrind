@@ -1,6 +1,83 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "lemongritandgrind:item/bronze_hoe"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lemongritandgrind:item/bronze_hoe"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:silk_touch",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_hoe/silk_touch"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:fortune",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/hoe/fortune"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "lemongritandgrind:auto_smelt",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_hoe/auto_smelt"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:unbreaking",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/hoe/unbreaking"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:efficiency",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/hoe/efficiency"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:mending",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/hoe/mending"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
   }
 }

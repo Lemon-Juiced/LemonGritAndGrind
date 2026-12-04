@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:silk_touch",
+    "minecraft:sharpness",
+    "minecraft:smite",
+    "minecraft:fortune",
+    "minecraft:looting",
+    "lemongritandgrind:leeching",
+    "minecraft:fire_aspect",
+    "lemongritandgrind:auto_smelt",
+    "minecraft:unbreaking",
+    "minecraft:efficiency",
+    "minecraft:sweeping_edge",
+    "minecraft:lunge",
+    "minecraft:mending",
+    "minecraft:bane_of_arthropods",
+    "minecraft:knockback"
+  ]
+}

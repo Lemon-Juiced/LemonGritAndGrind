@@ -1,6 +1,83 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "lemongritandgrind:item/iron_pickaxe"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lemongritandgrind:item/iron_pickaxe"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:silk_touch",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/iron_pickaxe/silk_touch"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:fortune",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/pickaxe/fortune"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "lemongritandgrind:auto_smelt",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/iron_pickaxe/auto_smelt"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:unbreaking",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/pickaxe/unbreaking"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:efficiency",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/pickaxe/efficiency"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:mending",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/pickaxe/mending"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
   }
 }

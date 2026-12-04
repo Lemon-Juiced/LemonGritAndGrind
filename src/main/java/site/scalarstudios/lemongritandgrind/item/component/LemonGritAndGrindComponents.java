@@ -2,6 +2,7 @@ package site.scalarstudios.lemongritandgrind.item.component;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,6 +15,12 @@ public class LemonGritAndGrindComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ToolProgress>> TOOL_PROGRESS = COMPONENTS.registerComponentType(
             "tool_progress",
             builder -> builder.persistent(ToolProgress.CODEC).networkSynchronized(ToolProgress.STREAM_CODEC)
+    );
+
+    // Modifiers the player has switched off at the Tool Forge, with their levels. They do nothing while they're here
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemEnchantments>> SWITCHED_OFF_MODIFIERS = COMPONENTS.registerComponentType(
+            "switched_off_modifiers",
+            builder -> builder.persistent(ItemEnchantments.CODEC).networkSynchronized(ItemEnchantments.STREAM_CODEC)
     );
 
     public static void register(IEventBus eventBus) {

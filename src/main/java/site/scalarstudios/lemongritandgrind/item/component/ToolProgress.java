@@ -27,15 +27,25 @@ public record ToolProgress(int level, int experience) {
             ToolProgress::new
     );
 
+    // Experience for the first level up, and the most any level ever takes
+    private static final double FIRST_LEVEL = 8.0;
+    private static final double MOST_PER_LEVEL = 1000.0;
+
     /**
-     * @return the experience needed to go from this level to the next. Placeholder curve until levelling is designed
+     * @return the experience needed to go from this level to the next
      */
     public int experienceToNextLevel() {
         return experienceToNextLevel(this.level);
     }
 
+    /**
+     * A logistic curve: 8 experience for the first level, roughly doubling for the first few levels (8, 16, 31, 61,
+     * 114, 205), then growing by less each level (340, 508, 674, 805, 891, 942) and levelling off just under 1000, so
+     * a tool never needs more than 1000 blocks or hits for a level
+     */
     private static int experienceToNextLevel(int level) {
-        return 50 * level;
+        double growth = MOST_PER_LEVEL / FIRST_LEVEL - 1.0;
+        return (int) Math.round(MOST_PER_LEVEL / (1.0 + growth * Math.pow(2.0, -(level - 1))));
     }
 
     /**

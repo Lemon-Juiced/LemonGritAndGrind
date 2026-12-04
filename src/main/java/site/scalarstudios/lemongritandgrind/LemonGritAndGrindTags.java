@@ -4,6 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
 public class LemonGritAndGrindTags {
@@ -19,6 +20,11 @@ public class LemonGritAndGrindTags {
         private static TagKey<Block> tag(String name) {
             return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, name));
         }
+    }
+
+    public static class Enchantments {
+        // The enchantments tools can gain as modifiers when they level up
+        public static final TagKey<Enchantment> MODIFIERS = TagKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, "modifiers"));
     }
 
     public static class Items {

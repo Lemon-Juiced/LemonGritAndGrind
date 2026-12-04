@@ -13,11 +13,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import site.scalarstudios.lemongritandgrind.block.LemonGritAndGrindBlocks;
 import site.scalarstudios.lemongritandgrind.item.HeadedToolItem;
 import site.scalarstudios.lemongritandgrind.item.ToolHeadItem;
+import site.scalarstudios.lemongritandgrind.modifier.Modifiers;
 
 /**
  * The Tool Forge's menu: a tool and its next head go in, the tool with its new head comes out. The head must be for the
  * same kind of tool, be the next one up from the tool's current head, and the tool must have reached the head's level.
- * Anything left in the inputs goes back to the player when the screen is closed, like the Smithing Table
+ * Anything left in the inputs goes back to the player when the screen is closed, like the Smithing Table. A tool in the
+ * Tool Forge also lists its modifiers beside it, and clicking one switches it on or off
  */
 public class ToolForgeMenu extends ItemCombinerMenu {
     public static final int TOOL_SLOT = 0;
@@ -74,6 +76,20 @@ public class ToolForgeMenu extends ItemCombinerMenu {
             return toolItem.withHead(tool, headItem.getHead());
         }
         return ItemStack.EMPTY;
+    }
+
+    /**
+     * The screen's modifier buttons: switches the tool's modifier at that place in Modifiers.entries on or off
+     */
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        ItemStack tool = this.inputSlots.getItem(TOOL_SLOT);
+        if (!(tool.getItem() instanceof HeadedToolItem) || !Modifiers.toggle(tool, buttonId)) {
+            return false;
+        }
+        this.inputSlots.setItem(TOOL_SLOT, tool);
+        this.access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.6F, 1.4F));
+        return true;
     }
 
     @Override

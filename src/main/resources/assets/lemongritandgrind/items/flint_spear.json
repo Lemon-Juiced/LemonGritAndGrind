@@ -11,14 +11,264 @@
           "on_shelf"
         ],
         "model": {
-          "type": "minecraft:model",
-          "model": "lemongritandgrind:item/flint_spear"
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "lemongritandgrind:item/flint_spear"
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:sharpness",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/flint_spear/sharpness"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:smite",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/flint_spear/smite"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:looting",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/looting"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "lemongritandgrind:leeching",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/flint_spear/leeching"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:fire_aspect",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/fire_aspect"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:unbreaking",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/unbreaking"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:lunge",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/lunge"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:mending",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/mending"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:bane_of_arthropods",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/bane_of_arthropods"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "property": "lemongritandgrind:has_modifier",
+              "modifier": "minecraft:knockback",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "lemongritandgrind:item/modifier/spear/knockback"
+              },
+              "on_false": {
+                "type": "minecraft:empty"
+              }
+            }
+          ]
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "lemongritandgrind:item/flint_spear_in_hand"
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/flint_spear_in_hand"
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:sharpness",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/flint_spear_in_hand/sharpness"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:smite",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/flint_spear_in_hand/smite"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:looting",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/looting"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "lemongritandgrind:leeching",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/flint_spear_in_hand/leeching"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:fire_aspect",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/fire_aspect"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:unbreaking",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/unbreaking"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:lunge",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/lunge"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:mending",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/mending"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:bane_of_arthropods",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/bane_of_arthropods"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "lemongritandgrind:has_modifier",
+          "modifier": "minecraft:knockback",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "lemongritandgrind:item/modifier/spear_in_hand/knockback"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
     }
   },
   "swap_animation_scale": 1.95

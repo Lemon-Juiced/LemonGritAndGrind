@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lemongritandgrind:item/modifier/spear/fire_aspect"
+  }
+}

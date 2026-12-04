@@ -100,5 +100,21 @@
   "tooltip.lemongritandgrind.level": "Level %s (%s/%s XP)",
   "tooltip.lemongritandgrind.next_head_ready": "Ready for a %s head",
   "tooltip.lemongritandgrind.next_head_locked": "%s head at level %s",
-  "message.lemongritandgrind.level_up": "%s reached level %s!"
+  "message.lemongritandgrind.level_up": "%s reached level %s!",
+  "message.lemongritandgrind.level_up_modifier": "%s reached level %s and gained %s!",
+  "enchantment.lemongritandgrind.leeching": "Leeching",
+  "enchantment.lemongritandgrind.auto_smelt": "Auto-Smelt",
+  "commands.lemongritandgrind.no_tool": "Hold one of Lemon Grit and Grind's tools in your main hand",
+  "commands.lemongritandgrind.lvlup": "Levelled %s up to level %s, gaining %s",
+  "commands.lemongritandgrind.lvlup.no_modifier": "Levelled %s up to level %s; it can't gain any more modifiers",
+  "commands.lemongritandgrind.maxlvlup": "Levelled %s up %s times to level %s; every modifier it can have is at its max level",
+  "commands.lemongritandgrind.maxlvlup.already_maxed": "This tool can't gain any more modifiers",
+  "tooltip.lemongritandgrind.modifier_off": "%s (switched off)",
+  "container.lemongritandgrind.tool_forge.modifiers": "Modifiers",
+  "container.lemongritandgrind.tool_forge.no_tool": "Put a tool in to switch its modifiers on and off",
+  "container.lemongritandgrind.tool_forge.no_modifiers": "This tool has no modifiers yet",
+  "container.lemongritandgrind.tool_forge.switch_off": "Click to switch off. It stays on the tool but does nothing, and stops blocking modifiers it clashes with",
+  "container.lemongritandgrind.tool_forge.switch_on": "Switched off. Click to switch back on",
+  "container.lemongritandgrind.tool_forge.blocks": "Blocks: %s",
+  "container.lemongritandgrind.tool_forge.clashes": "Switched off. Can't come back on while the tool has %s"
 }

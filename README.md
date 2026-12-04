@@ -55,23 +55,54 @@
 - `tinEnabled` and `manganeseEnabled` (startup config): turn this mod's tin or manganese off, for example when another mod already adds it. The ore stops generating in new chunks and its items leave the creative tab
 
 ### Levelling
-- Tools earn experience from the work they're made for: mining for pickaxes, chopping for axes, fighting for swords and spears
-- Each level takes more experience than the last
-- Every level up applies one random modifier to the tool
-- For now a tool earns 1 experience per block it's made for, or per hit for swords and spears, and each level takes 50 more experience than the last
+- Every action a tool is made for earns it **1 experience**, and nothing else does:
+  - **Pickaxe, Axe, Shovel, Hoe:** breaking a block the tool is made for (a pickaxe earns nothing for dirt, and blocks that break instantly don't count), or changing a block with its right-click action: stripping, scraping and unwaxing with an axe, making paths with a shovel, tilling with a hoe
+  - **Sword, Spear, Axe:** a hit that actually hurts a mob, swings and spear stabs alike, so an axe earns from both chopping and fighting. A swing that misses, a blocked hit or one that does no damage earns nothing
+- The first level takes 8 experience, and each level roughly doubles at first, then grows by less and less, levelling off just under 1000. No level ever takes more than 1000 actions
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Experience to next | 8 | 16 | 31 | 61 | 114 | 205 | 340 | 508 | 674 | 805 | 892 | 943 | 971 → 1000 |
+
+- That puts a Netherite head (level 6) about 435 actions in, and a sword with every modifier maxed (around level 25) about 16,500 in
+- Every level up applies one random modifier to the tool (see Modifiers)
 
 ### Modifiers
-- Modifiers are rolled at random from the ones that suit the tool
-- Modifiers that affect drops can be switched off one by one in the config, so they never roll:
-  - **Tools:** Auto-Smelt, Silk Touch and Fortune
-  - **Weapons:** Looting and Fire Aspect
-- A tool's texture changes as it picks up modifiers, with each modifier adding its own detail on top of the head
+- Modifiers are enchantments, and they only come from levelling: these tools can't be enchanted at an enchanting table, take enchanted books in an anvil, or go in a grindstone
+- Each level up rolls one modifier: either a new one at level I, or one more level of a modifier the tool already has, up to the enchantment's max level
+- Rolls are weighted by each enchantment's vanilla rarity, so Efficiency and Sharpness are common and Mending is rare
+- A new modifier has to be compatible with the ones the tool already has, just like vanilla: a tool never gets both Sharpness and Smite, or Fortune and Silk Touch
+- A tool only rolls modifiers that suit it (vanilla axes can take Sharpness, so these can too)
+- **Switching modifiers off:** put a tool in the Tool Forge and its modifiers are listed beside it. Click one to switch it off or back on
+  - A switched off modifier stays on the tool at its level but does nothing, never rolls again, and stops blocking the modifiers it clashes with. So a pickaxe that rolled Silk Touch when you wanted Fortune can switch Silk Touch off and hope Fortune rolls next
+  - It can be switched back on any time, unless the tool has since gained something it clashes with: switch that off first (Fortune off, then Silk Touch on)
+  - Hovering a modifier that's on lists what it blocks, such as Fortune and Auto-Smelt both blocking Silk Touch, so you know everything to switch off to make room
+  - Switched off modifiers show in the tool's tooltip and lose their look on the texture
 
-## Planned
-- The full list of modifiers and what each one does
-- How much experience each level takes, and how much each action is worth (including tilling with a hoe and fighting with other tools)
-- The texture detail each modifier adds to a tool
-- A custom tier beyond Netherite
+| Tools | Modifiers |
+|---|---|
+| Every tool | Unbreaking, Mending |
+| Pickaxe, Axe, Shovel, Hoe | Efficiency, Fortune, Silk Touch, **Auto-Smelt** |
+| Sword, Spear (and Axe) | Sharpness, Smite, Bane of Arthropods |
+| Sword, Spear | Fire Aspect, Knockback, Looting, **Leeching** |
+| Sword | Sweeping Edge |
+| Spear | Lunge |
+
+- **Auto-Smelt** (new): blocks drop what they'd smelt into, so iron ore gives iron ingots, and it works with Fortune. It can't go with Silk Touch
+- **Leeching** (new, up to III): heals you for 10% of the damage you deal per level
+- The modifiers that can roll are the `lemongritandgrind:modifiers` enchantment tag, so datapacks can add or remove them
+- Every modifier changes how the tool looks, reworking a part of it in the spirit of Tinkers' Construct, and they all stack. Some reach a little past the tool's outline, so they read clearly even on thin heads:
+  - **Sharpness** whitens and polishes the blade, **Smite** gilds its edge, and **Bane of Arthropods** sets a spider eye bulging out of half the crossguard (or the joint on other tools)
+  - **Knockback** packs a blob of slime over the other half of the crossguard, **Looting** sets emeralds into the blade, and **Leeching** soaks the lower blade in blood
+  - **Fire Aspect** sets flames along the edge, and **Auto-Smelt** makes the head glow hot from the tip
+  - **Fortune** sets lapis gems all over the head, and **Silk Touch** gives it a silken sheen
+  - **Efficiency** winds sparking redstone wire down the whole handle, **Sweeping Edge** wraps the sword's grip in a trailing wind, and **Lunge** adds prismarine fins to the top of the spear's shaft
+  - **Unbreaking** reinforces the whole handle with thick obsidian bands, and **Mending** makes experience glow out of the end of the handle
+
+### Modifier Config
+- Set by the server and synced to players (`lemongritandgrind-synced.toml`). Turning a modifier off stops tools rolling it from then on; tools that already have it keep it
+- Modifiers that change drops each have their own switch: `autoSmelt`, `silkTouch`, `fortune`, `looting` and `fireAspect`
+- Any other modifier can be turned off by adding its id to `disabledModifiers`, such as `"minecraft:mending"`
 
 ## License
 Lemon Grit and Grind is licensed under the [MIT License](LICENSE.md).

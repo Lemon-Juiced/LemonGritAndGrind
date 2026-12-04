@@ -1,6 +1,119 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "lemongritandgrind:item/bronze_axe"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lemongritandgrind:item/bronze_axe"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:silk_touch",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_axe/silk_touch"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:sharpness",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_axe/sharpness"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:smite",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_axe/smite"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:fortune",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/axe/fortune"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "lemongritandgrind:auto_smelt",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/bronze_axe/auto_smelt"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:unbreaking",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/axe/unbreaking"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:efficiency",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/axe/efficiency"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:mending",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/axe/mending"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:bane_of_arthropods",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/axe/bane_of_arthropods"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
   }
 }

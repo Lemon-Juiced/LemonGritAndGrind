@@ -1,3 +1,5 @@
+![Lemon Grit and Grind](src/main/resources/lemongritandgrind_banner.png)
+
 # Lemon Grit and Grind
 ***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.3+***
 

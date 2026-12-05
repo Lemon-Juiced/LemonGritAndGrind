@@ -1,5 +1,3 @@
-![Lemon Grit and Grind](src/main/resources/lemongritandgrind_banner.png)
-
 # Lemon Grit and Grind
 ***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.3+***
 
@@ -66,12 +64,13 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Experience to next | 8 | 16 | 31 | 61 | 114 | 205 | 340 | 508 | 674 | 805 | 892 | 943 | 971 → 1000 |
 
-- That puts a Netherite head (level 6) about 435 actions in, and a sword with every modifier maxed (around level 25) about 16,500 in
+- That puts a Netherite head (level 6) about 435 actions in, and a sword with every modifier maxed at X (level 72) about 63,500 in
 - Every level up applies one random modifier to the tool (see Modifiers)
 
 ### Modifiers
 - Modifiers are enchantments, and they only come from levelling: these tools can't be enchanted at an enchanting table, take enchanted books in an anvil, or go in a grindstone
-- Each level up rolls one modifier: either a new one at level I, or one more level of a modifier the tool already has, up to the enchantment's max level
+- Each level up rolls one modifier: either a new one at level I, or one more level of a modifier the tool already has
+- Modifiers with more than one level go past their vanilla max, up to X by default: Sharpness X, Efficiency X, Unbreaking X, Leeching X and so on. Modifiers with only one level, such as Silk Touch, Mending and Auto-Smelt, stay at I
 - Rolls are weighted by each enchantment's vanilla rarity, so Efficiency and Sharpness are common and Mending is rare
 - A new modifier has to be compatible with the ones the tool already has, just like vanilla: a tool never gets both Sharpness and Smite, or Fortune and Silk Touch
 - A tool only rolls modifiers that suit it (vanilla axes can take Sharpness, so these can too)
@@ -91,7 +90,7 @@
 | Spear | Lunge |
 
 - **Auto-Smelt** (new): blocks drop what they'd smelt into, so iron ore gives iron ingots, and it works with Fortune. It can't go with Silk Touch
-- **Leeching** (new, up to III): heals you for 10% of the damage you deal per level
+- **Leeching** (new): heals you for 10% of the damage you deal per level, so all of it at X
 - The modifiers that can roll are the `lemongritandgrind:modifiers` enchantment tag, so datapacks can add or remove them
 - Every modifier changes how the tool looks, reworking a part of it in the spirit of Tinkers' Construct, and they all stack. Some reach a little past the tool's outline, so they read clearly even on thin heads:
   - **Sharpness** whitens and polishes the blade, **Smite** gilds its edge, and **Bane of Arthropods** sets a spider eye bulging out of half the crossguard (or the joint on other tools)
@@ -105,6 +104,7 @@
 - Set by the server and synced to players (`lemongritandgrind-synced.toml`). Turning a modifier off stops tools rolling it from then on; tools that already have it keep it
 - Modifiers that change drops each have their own switch: `autoSmelt`, `silkTouch`, `fortune`, `looting` and `fireAspect`
 - Any other modifier can be turned off by adding its id to `disabledModifiers`, such as `"minecraft:mending"`
+- `multilevelMaxLevel` (1 to 10, default 10): the highest level a modifier with more than one level can reach. A modifier whose vanilla max is already higher keeps that instead
 
 ## License
 Lemon Grit and Grind is licensed under the [MIT License](LICENSE.md).

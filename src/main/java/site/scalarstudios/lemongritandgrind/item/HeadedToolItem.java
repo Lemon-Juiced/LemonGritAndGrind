@@ -3,6 +3,8 @@ package site.scalarstudios.lemongritandgrind.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -10,16 +12,21 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbility;
 import site.scalarstudios.lemongritandgrind.item.component.LemonGritAndGrindComponents;
 import org.jspecify.annotations.Nullable;
 import site.scalarstudios.lemongritandgrind.item.component.ToolProgress;
@@ -33,6 +40,10 @@ import java.util.function.Consumer;
  * A tool with a head that earns experience as it's used. There's one of these items for every tool type and head (such
  * as copper_pickaxe), each set up like the vanilla tool of that tier. Swapping the head at the Tool Forge turns the
  * tool into the item for its new head, keeping its level, experience, enchantments and name.
+ *
+ * These tools never break. Like an Elytra, a tool stops at its last point of durability and is broken: it mines like a
+ * bare hand, hits like a fist, can't use its right-click, earns no experience and its modifiers do nothing, except
+ * Mending, so it can still mend itself. Repairing it in an anvil with its head's material brings it back.
  */
 public class HeadedToolItem extends Item {
     private final ToolType type;
@@ -50,6 +61,92 @@ public class HeadedToolItem extends Item {
 
     public ToolHead getHead() {
         return this.head;
+    }
+
+    /**
+     * @param stack the tool, or anything that has its components
+     * @return whether the tool is broken: down to its last point of durability, which it never goes below
+     */
+    public static boolean isBroken(DataComponentGetter stack) {
+        Integer maxDamage = stack.get(DataComponents.MAX_DAMAGE);
+        return maxDamage != null && stack.get(DataComponents.UNBREAKABLE) == null
+                && stack.getOrDefault(DataComponents.DAMAGE, 0) >= maxDamage - 1;
+    }
+
+    /**
+     * Every way a tool takes damage ends here, so this is what keeps it from breaking: the damage stops one short of
+     * the max, which is the broken state
+     */
+    @Override
+    public void setDamage(ItemStack stack, int damage) {
+        super.setDamage(stack, Math.min(damage, stack.getMaxDamage() - 1));
+    }
+
+    /**
+     * A broken tool mines like a bare hand
+     */
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return isBroken(stack) ? 1.0F : super.getDestroySpeed(stack, state);
+    }
+
+    /**
+     * A broken tool gets no drops from blocks that need a tool
+     */
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return !isBroken(stack) && super.isCorrectToolForDrops(stack, state);
+    }
+
+    /**
+     * A broken spear can't charge
+     */
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        return isBroken(player.getItemInHand(hand)) ? InteractionResult.PASS : super.use(level, player, hand);
+    }
+
+    /**
+     * A broken tool can't strip, till, make paths or do anything else other mods ask tools to do
+     */
+    @Override
+    public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
+        return !isBroken(stack) && super.canPerformAction(stack, ability);
+    }
+
+    /**
+     * A broken tool's modifiers do nothing, except Mending (anything that repairs with experience), so it can still
+     * mend itself
+     */
+    @Override
+    public int getEnchantmentLevel(ItemInstance stack, Holder<Enchantment> enchantment) {
+        if (isBroken(stack) && !repairsWithExperience(enchantment)) {
+            return 0;
+        }
+        return super.getEnchantmentLevel(stack, enchantment);
+    }
+
+    @Override
+    public ItemEnchantments getAllEnchantments(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
+        ItemEnchantments enchantments = super.getAllEnchantments(stack, lookup);
+        if (!isBroken(stack)) {
+            return enchantments;
+        }
+        ItemEnchantments.Mutable working = new ItemEnchantments.Mutable(enchantments);
+        working.removeIf(enchantment -> !repairsWithExperience(enchantment));
+        return working.toImmutable();
+    }
+
+    private static boolean repairsWithExperience(Holder<Enchantment> enchantment) {
+        return enchantment.value().effects().has(EnchantmentEffectComponents.REPAIR_WITH_XP);
+    }
+
+    /**
+     * A broken tool's durability bar shows empty rather than a sliver for its last point
+     */
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return isBroken(stack) ? 0 : super.getBarWidth(stack);
     }
 
     public static ToolProgress getProgress(ItemStack stack) {
@@ -76,8 +173,10 @@ public class HeadedToolItem extends Item {
      */
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity owner) {
+        // Checked before the tool takes damage for this block, so the block that breaks it still counts
+        boolean earns = earnsFromBreaking(stack, state, level, pos);
         boolean used = super.mineBlock(stack, level, state, pos, owner);
-        if (earnsFromBreaking(stack, state, level, pos)) {
+        if (earns) {
             addExperience(stack, owner, 1);
         }
         return used;
@@ -101,6 +200,9 @@ public class HeadedToolItem extends Item {
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (isBroken(context.getItemInHand())) {
+            return InteractionResult.PASS;
+        }
         InteractionResult result = super.useOn(context);
         if (this.type.earnsFromBlocks() && result.consumesAction() && !context.getLevel().isClientSide() && context.getPlayer() != null) {
             addExperience(context.getItemInHand(), context.getPlayer(), 1);
@@ -164,6 +266,9 @@ public class HeadedToolItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
         ToolProgress progress = getProgress(stack);
+        if (isBroken(stack)) {
+            builder.accept(Component.translatable("tooltip.lemongritandgrind.broken").withStyle(ChatFormatting.RED));
+        }
         builder.accept(Component.translatable("tooltip.lemongritandgrind.head", this.head.displayName()).withStyle(ChatFormatting.GRAY));
         builder.accept(Component.translatable("tooltip.lemongritandgrind.level", progress.level(), progress.experience(), progress.experienceToNextLevel()).withStyle(ChatFormatting.GRAY));
 

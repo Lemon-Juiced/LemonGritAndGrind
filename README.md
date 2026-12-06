@@ -17,6 +17,10 @@
 - Each tool with each head behaves exactly like the vanilla tool of that tier, spear charging included
 - Every tool starts with a Flint head and is upgraded from there, rather than crafting a new tool for each tier
 - The tooltip shows the tool's head, level, experience, and the next head it can take
+- Tools never break. A tool that runs out of durability stops at its last point and is **Broken** (shown in red in its tooltip):
+  - It mines like a bare hand, hits like a fist, can't strip, till or make paths, and earns no experience
+  - Its modifiers do nothing, except Mending, so it can still mend itself
+  - Repair it in an anvil with its head's material (flint, copper, bronze, iron, steel or netherite), just like a vanilla tool. A new head at the Tool Forge also comes undamaged
 
 ### Tool Heads
 - Every tool has a head that decides its mining tier, speed, **durability**, damage and repair material
@@ -52,7 +56,7 @@
 - Alloys take any item in the `c:ingots/...` tags, so other mods' tin and manganese work too
 
 ### Compatibility
-- **LiteMiner:** every block in a vein earns the tool experience, not just the first
+- **LiteMiner:** every block in a vein earns the tool experience, not just the first. A broken tool can't vein mine, and one that breaks partway through a vein leaves the rest of it standing
 
 ### Config
 - `tinEnabled` and `manganeseEnabled` (startup config): turn this mod's tin or manganese off, for example when another mod already adds it. The ore stops generating in new chunks and its items leave the creative tab

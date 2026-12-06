@@ -96,6 +96,7 @@
   "block.lemongritandgrind.deepslate_manganese_ore": "Deepslate Manganese Ore",
   "block.lemongritandgrind.raw_manganese_block": "Raw Manganese Block",
   "block.lemongritandgrind.manganese_block": "Manganese Block",
+  "tooltip.lemongritandgrind.broken": "Broken",
   "tooltip.lemongritandgrind.head": "Head: %s",
   "tooltip.lemongritandgrind.level": "Level %s (%s/%s XP)",
   "tooltip.lemongritandgrind.next_head_ready": "Ready for a %s head",

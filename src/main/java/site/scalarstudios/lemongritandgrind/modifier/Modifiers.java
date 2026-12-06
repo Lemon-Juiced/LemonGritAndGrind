@@ -220,11 +220,11 @@ public class Modifiers {
      * @param tool the tool
      * @param modifier one of the mod's own modifiers
      * @param level the level, for the enchantment registry
-     * @return the tool's level of that modifier, or 0 if it doesn't have it
+     * @return the tool's working level of that modifier, or 0 if it doesn't have it or the tool is broken
      */
     public static int getLevel(ItemStack tool, ResourceKey<Enchantment> modifier, ServerLevel level) {
         return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(modifier)
-                .map(holder -> tool.getEnchantments().getLevel(holder))
+                .map(tool::getEnchantmentLevel)
                 .orElse(0);
     }
 }

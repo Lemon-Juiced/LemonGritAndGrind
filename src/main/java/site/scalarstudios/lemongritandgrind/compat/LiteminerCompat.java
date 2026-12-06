@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * Each block LiteMiner is about to break is checked while it's still there, the same way as normal mining, and once the
  * vein is done the tool earns 1 experience for each of those it actually broke, all at once. Only loaded when LiteMiner
- * is installed.
+ * is installed. A broken tool can't vein mine, and one that breaks partway through stops the vein there.
  */
 public class LiteminerCompat {
     public static final String MODID = "liteminer";
@@ -30,15 +30,24 @@ public class LiteminerCompat {
     private static final Map<UUID, Set<BlockPos>> EARNING = new ConcurrentHashMap<>();
 
     public static void init() {
+        // A broken tool can't vein mine: it gets no drops, so the vein would just be lost
+        LiteminerEvents.BEFORE_VEINMINE.register(context -> context.tool().getItem() instanceof HeadedToolItem && HeadedToolItem.isBroken(context.tool())
+                ? InteractionResult.FAIL
+                : InteractionResult.PASS);
+
         LiteminerEvents.ALLOW_BLOCK.register(context -> {
             Player player = context.player();
             ItemStack tool = context.tool();
+            // A tool that broke partway through the vein leaves the rest of it standing, rather than LiteMiner clearing
+            // it with no drops
+            if (tool.getItem() instanceof HeadedToolItem && HeadedToolItem.isBroken(tool)) {
+                return InteractionResult.FAIL;
+            }
             if (context.operation() == LiteminerEvents.Operation.BREAK && !context.level().isClientSide() && !player.isCreative()
                     && tool.getItem() instanceof HeadedToolItem item
                     && item.earnsFromBreaking(tool, context.state(), context.level(), context.pos())) {
                 EARNING.computeIfAbsent(player.getUUID(), uuid -> new HashSet<>()).add(context.pos().immutable());
             }
-            // Never stops LiteMiner breaking a block, only watches
             return InteractionResult.PASS;
         });
 

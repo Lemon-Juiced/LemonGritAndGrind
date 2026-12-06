@@ -20,10 +20,8 @@ import site.scalarstudios.lemongritandgrind.modifier.Modifiers;
 
 /**
  * The /lgag command, for testing and for servers. Needs cheats (permission level 2), like /enchant.
- * <ul>
- *     <li>/lgag lvlup: levels up the tool in your main hand and rolls it a modifier, as if it had earned the experience</li>
- *     <li>/lgag maxlvlup: levels the tool up until it can't gain any more modifiers, every one it can have at its max level</li>
- * </ul>
+ * - /lgag lvlup: levels up the tool in your main hand and rolls it a modifier, as if it had earned the experience
+ * - /lgag maxlvlup: levels the tool up until it can't gain any more modifiers, every one it can have at its max level
  */
 @EventBusSubscriber(modid = LemonGritAndGrind.MODID)
 public class LemonGritAndGrindCommands {

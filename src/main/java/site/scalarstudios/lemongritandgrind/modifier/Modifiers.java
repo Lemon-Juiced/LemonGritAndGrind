@@ -26,10 +26,10 @@ import java.util.List;
  * Modifiers are enchantments that tools gain by levelling up instead of at an enchanting table. Each level up rolls one
  * from the lemongritandgrind:modifiers enchantment tag: either a new modifier at level I, or one more level of a modifier
  * the tool already has, up to its max level. A modifier with more than one level can go past its vanilla max, up to the
- * level set in {@link ModifierConfig}, so a tool can reach Sharpness VI or Efficiency X. Rolls are weighted by each
+ * level set in ModifierConfig, so a tool can reach Sharpness VI or Efficiency X. Rolls are weighted by each
  * enchantment's vanilla weight, so Mending is rare and Efficiency is common, and a new modifier must be compatible with
  * the ones the tool has, so a tool never gets both Sharpness and Smite, or Fortune and Silk Touch.
- * <p>
+ *
  * At the Tool Forge the player can switch a modifier off. It moves to the tool's switched_off_modifiers component,
  * keeping its level: it does nothing there, never rolls again, and no longer blocks the modifiers it clashes with. It
  * can be switched back on as long as it doesn't clash with anything the tool has gained since.
@@ -185,7 +185,7 @@ public class Modifiers {
      * Switches one of a tool's modifiers on or off
      *
      * @param tool the tool, changed in place
-     * @param index the modifier's place in {@link #entries}
+     * @param index the modifier's place in entries()
      * @return whether anything changed: a modifier can't come back on while it clashes with another
      */
     public static boolean toggle(ItemStack tool, int index) {

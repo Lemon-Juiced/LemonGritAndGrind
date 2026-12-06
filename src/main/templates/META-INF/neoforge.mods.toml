@@ -26,3 +26,11 @@ description='''Tools that earn experience as you use them, level up, and pick up
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# Optional: tools earn experience for every block LiteMiner vein mines
+[[dependencies.${mod_id}]]
+    modId="liteminer"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

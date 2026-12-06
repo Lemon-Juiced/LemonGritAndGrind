@@ -51,6 +51,9 @@
   - **Steel Alloy:** 3 iron ingots and 1 manganese ingot
 - Alloys take any item in the `c:ingots/...` tags, so other mods' tin and manganese work too
 
+### Compatibility
+- **LiteMiner:** every block in a vein earns the tool experience, not just the first
+
 ### Config
 - `tinEnabled` and `manganeseEnabled` (startup config): turn this mod's tin or manganese off, for example when another mod already adds it. The ore stops generating in new chunks and its items leave the creative tab
 

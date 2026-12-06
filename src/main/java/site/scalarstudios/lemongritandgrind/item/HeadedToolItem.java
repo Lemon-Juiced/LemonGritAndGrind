@@ -17,6 +17,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import site.scalarstudios.lemongritandgrind.item.component.LemonGritAndGrindComponents;
@@ -76,10 +77,22 @@ public class HeadedToolItem extends Item {
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity owner) {
         boolean used = super.mineBlock(stack, level, state, pos, owner);
-        if (this.type.earnsFromBlocks() && state.getDestroySpeed(level, pos) != 0.0F && stack.isCorrectToolForDrops(state)) {
+        if (earnsFromBreaking(stack, state, level, pos)) {
             addExperience(stack, owner, 1);
         }
         return used;
+    }
+
+    /**
+     * @param stack the tool
+     * @param state the block it breaks, as it was before breaking
+     * @param level the level the block is in
+     * @param pos where the block is
+     * @return whether breaking the block earns the tool experience: it has to be a block the tool is made for, and one
+     * that doesn't break instantly
+     */
+    public boolean earnsFromBreaking(ItemStack stack, BlockState state, BlockGetter level, BlockPos pos) {
+        return this.type.earnsFromBlocks() && state.getDestroySpeed(level, pos) != 0.0F && stack.isCorrectToolForDrops(state);
     }
 
     /**

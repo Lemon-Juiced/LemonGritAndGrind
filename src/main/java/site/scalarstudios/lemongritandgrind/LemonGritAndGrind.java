@@ -2,10 +2,12 @@ package site.scalarstudios.lemongritandgrind;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import site.scalarstudios.lemongritandgrind.block.LemonGritAndGrindBlocks;
+import site.scalarstudios.lemongritandgrind.compat.LiteminerCompat;
 import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConditions;
 import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConfig;
 import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindCreativeTabs;
@@ -39,6 +41,11 @@ public class LemonGritAndGrind {
         // Register Creative Tabs
         LemonGritAndGrindCreativeTabs.register(modEventBus);
         modEventBus.addListener(LemonGritAndGrindCreativeTabs::registerTabs);
+
+        // Optional compat, only touched when the other mod is installed
+        if (ModList.get().isLoaded(LiteminerCompat.MODID)) {
+            LiteminerCompat.init();
+        }
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}

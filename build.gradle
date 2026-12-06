@@ -78,6 +78,11 @@ dependencies {
     implementation "curse.maven:jade-324717:9042207" // Jade
     implementation "curse.maven:jei-238222:9789983" // JEI
     implementation "curse.maven:mezz-config-1689768:9527945" // Mezz Config (required by JEI)
+
+    // Optional compat: tools earn experience for every block LiteMiner vein mines
+    implementation "curse.maven:liteminer-1133225:9119252" // LiteMiner
+    implementation "curse.maven:amber-lib-1139910:9058821" // Amber (required by LiteMiner, and its events)
+    runtimeOnly "curse.maven:konfig-1479633:9515374" // Konfig (required by LiteMiner)
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

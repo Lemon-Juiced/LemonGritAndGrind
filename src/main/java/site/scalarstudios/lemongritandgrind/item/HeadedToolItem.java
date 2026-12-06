@@ -10,6 +10,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
@@ -163,8 +165,21 @@ public class HeadedToolItem extends Item {
      */
     public ItemStack withHead(ItemStack stack, ToolHead head) {
         ItemStack result = stack.transmuteCopy(LemonGritAndGrindItems.tool(this.type, head).get(), 1);
-        result.remove(DataComponents.DAMAGE);
+        // Set back to 0 rather than removed: a tool with no damage at all can't take any
+        result.set(DataComponents.DAMAGE, 0);
         return result;
+    }
+
+    /**
+     * Gives back the damage of a tool that lost it entirely, which stopped it taking durability damage. Head swaps used
+     * to do this
+     */
+    @Override
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
+        super.inventoryTick(stack, level, owner, slot);
+        if (stack.get(DataComponents.DAMAGE) == null && stack.get(DataComponents.MAX_DAMAGE) != null) {
+            stack.set(DataComponents.DAMAGE, 0);
+        }
     }
 
     /**

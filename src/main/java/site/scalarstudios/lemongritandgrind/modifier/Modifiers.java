@@ -38,6 +38,7 @@ public class Modifiers {
     // The mod's own modifiers, defined as enchantments in data/lemongritandgrind/enchantment
     public static final ResourceKey<Enchantment> LEECHING = key("leeching");
     public static final ResourceKey<Enchantment> AUTO_SMELT = key("auto_smelt");
+    public static final ResourceKey<Enchantment> BEHEADING = key("beheading");
 
     private static ResourceKey<Enchantment> key(String name) {
         return ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, name));
@@ -115,7 +116,7 @@ public class Modifiers {
             }
             int currentLevel = current.getLevel(modifier);
             boolean canGain = currentLevel > 0
-                    ? currentLevel < ModifierConfig.maxLevel(enchantment)
+                    ? currentLevel < ModifierConfig.maxLevel(modifier)
                     : EnchantmentHelper.isEnchantmentCompatible(current.keySet(), modifier);
             if (canGain) {
                 candidates.add(modifier);

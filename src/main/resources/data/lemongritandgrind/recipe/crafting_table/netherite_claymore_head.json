@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:steel_claymore_head",
+    "#minecraft:netherite_tool_materials",
+    "#minecraft:netherite_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:netherite_claymore_head"
+  }
+}

@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import site.scalarstudios.lemongritandgrind.LemonGritAndGrind;
 
 /**
- * Swords, spears and axes earn 1 experience for every hit that actually hurts a mob, swings and spear stabs alike. A swing that
+ * Swords, spears, claymores and axes earn 1 experience for every hit that actually hurts a mob, swings and spear stabs alike. A swing that
  * misses, a hit that's blocked or does no damage, or one on a mob that can't be hurt right now earns nothing, and so does
  * any hit with a broken tool.
  */

@@ -22,6 +22,7 @@ public class ModifierConfig {
     public static final ModConfigSpec.BooleanValue SILK_TOUCH = BUILDER.comment(" Silk Touch: blocks drop themselves").define("silkTouch", true);
     public static final ModConfigSpec.BooleanValue FORTUNE = BUILDER.comment(" Fortune: more drops from ores and crops").define("fortune", true);
     public static final ModConfigSpec.BooleanValue LOOTING = BUILDER.comment(" Looting: more drops from mobs").define("looting", true);
+    public static final ModConfigSpec.BooleanValue BEHEADING = BUILDER.comment(" Beheading: claymore kills can drop the mob's head").define("beheading", true);
     public static final ModConfigSpec.BooleanValue FIRE_ASPECT = BUILDER.comment(" Fire Aspect: sets mobs on fire, so they drop cooked food").define("fireAspect", true);
 
     static {
@@ -41,7 +42,8 @@ public class ModifierConfig {
             .comment(
                     " The highest level a modifier that has more than one level, such as Sharpness or Efficiency, can reach",
                     " on a tool, even past its usual max. A modifier whose usual max is already higher keeps that instead.",
-                    " Modifiers with only one level, such as Silk Touch or Mending, aren't changed."
+                    " Modifiers with only one level, such as Silk Touch or Mending, aren't changed, and neither is Beheading,",
+                    " which already drops a head every time at V."
             )
             .defineInRange("multilevelMaxLevel", 10, 1, 10);
 
@@ -62,6 +64,7 @@ public class ModifierConfig {
             case "minecraft:silk_touch" -> SILK_TOUCH.getAsBoolean();
             case "minecraft:fortune" -> FORTUNE.getAsBoolean();
             case "minecraft:looting" -> LOOTING.getAsBoolean();
+            case "lemongritandgrind:beheading" -> BEHEADING.getAsBoolean();
             case "minecraft:fire_aspect" -> FIRE_ASPECT.getAsBoolean();
             default -> !DISABLED.get().contains(id);
         };
@@ -71,8 +74,12 @@ public class ModifierConfig {
      * @param modifier the modifier's enchantment
      * @return the highest level tools can raise it to
      */
-    public static int maxLevel(Enchantment modifier) {
-        int usual = modifier.getMaxLevel();
-        return usual > 1 ? Math.max(usual, MULTILEVEL_MAX_LEVEL.getAsInt()) : usual;
+    public static int maxLevel(Holder<Enchantment> modifier) {
+        int usual = modifier.value().getMaxLevel();
+        // Beheading is a sure head at its usual max of V, so going past it would do nothing
+        if (usual <= 1 || modifier.is(Modifiers.BEHEADING)) {
+            return usual;
+        }
+        return Math.max(usual, MULTILEVEL_MAX_LEVEL.getAsInt());
     }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:stick",
+    "X": "minecraft:paper"
+  },
+  "pattern": [
+    " X ",
+    " X ",
+    "X#X"
+  ],
+  "result": {
+    "id": "lemongritandgrind:claymore_pattern"
+  }
+}

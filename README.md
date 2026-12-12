@@ -14,6 +14,7 @@
 ## Features
 ### Tools
 - Pickaxe, Axe, Shovel, Hoe, Sword and Spear, crafted like vanilla tools with **Flint** and sticks
+- **Claymore** (new): a two-handed sword with no vanilla equivalent, crafted with 2 flint up the middle for the blade and a stick between 2 more for the guard. It hits harder and slower than a sword, for about the same damage over time, and instead of the sword's enchantments it only takes **Beheading**, Unbreaking and Mending
 - Each tool with each head behaves exactly like the vanilla tool of that tier, spear charging included
 - Every tool starts with a Flint head and is upgraded from there, rather than crafting a new tool for each tier
 - The tooltip shows the tool's head, level, experience, and the next head it can take
@@ -25,7 +26,7 @@
 ### Tool Heads
 - Every tool has a head that decides its mining tier, speed, **durability**, damage and repair material
 - Every tool has its own heads (Copper Pickaxe Head, Copper Axe Head and so on), and each head only fits its own tool
-- Heads are crafted with a **Pattern** for that tool and as much metal as the vanilla tool's head (pickaxe and axe 3, hoe and sword 2, shovel and spear 1). The pattern is given back, so each one only needs making once
+- Heads are crafted with a **Pattern** for that tool and as much metal as the vanilla tool's head (pickaxe and axe 3, hoe and sword 2, shovel and spear 1), and the bigger Claymore takes 4. The pattern is given back, so each one only needs making once
 - Patterns are crafted in the tool's own shape, with paper in place of the head
 - Put a tool and its next head in a **Tool Forge** to swap the head. The Tool Forge is crafted like a Smithing Table with flint in place of iron, so it's available from the start (the Smithing Table needs iron, which comes after Copper heads)
 - A head can only be swapped for the next one up the ladder, and only once the tool has reached the head's level: one level per head
@@ -39,7 +40,7 @@
 | 3 | **Bronze** | Bronze Ingots | Copper, plus manganese ore | 225 |
 | 4 | **Iron** | Iron Ingots | Iron | 250 |
 | 5 | **Steel** | Steel Ingots | Diamond, taking its place | 1561 |
-| 6 | **Netherite** | The Steel head for that tool and a Netherite Ingot, no pattern needed | Netherite | 2031 |
+| 6 | **Netherite** | The Steel head for that tool and a Netherite Ingot (2 for the Claymore), no pattern needed | Netherite | 2031 |
 
 - Each head's mining tier is a block tag (`lemongritandgrind:incorrect_for_<head>_tool`) that datapacks can change
 
@@ -64,7 +65,7 @@
 ### Levelling
 - Every action a tool is made for earns it **1 experience**, and nothing else does:
   - **Pickaxe, Axe, Shovel, Hoe:** breaking a block the tool is made for (a pickaxe earns nothing for dirt, and blocks that break instantly don't count), or changing a block with its right-click action: stripping, scraping and unwaxing with an axe, making paths with a shovel, tilling with a hoe
-  - **Sword, Spear, Axe:** a hit that actually hurts a mob, swings and spear stabs alike, so an axe earns from both chopping and fighting. A swing that misses, a blocked hit or one that does no damage earns nothing
+  - **Sword, Spear, Claymore, Axe:** a hit that actually hurts a mob, swings and spear stabs alike, so an axe earns from both chopping and fighting. A swing that misses, a blocked hit or one that does no damage earns nothing
 - The first level takes 8 experience, and each level roughly doubles at first, then grows by less and less, levelling off just under 1000. No level ever takes more than 1000 actions
 
 | Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
@@ -77,7 +78,7 @@
 ### Modifiers
 - Modifiers are enchantments, and they only come from levelling: these tools can't be enchanted at an enchanting table, take enchanted books in an anvil, or go in a grindstone
 - Each level up rolls one modifier: either a new one at level I, or one more level of a modifier the tool already has
-- Modifiers with more than one level go past their vanilla max, up to X by default: Sharpness X, Efficiency X, Unbreaking X, Leeching X and so on. Modifiers with only one level, such as Silk Touch, Mending and Auto-Smelt, stay at I
+- Modifiers with more than one level go past their vanilla max, up to X by default: Sharpness X, Efficiency X, Unbreaking X, Leeching X and so on. Modifiers with only one level, such as Silk Touch, Mending and Auto-Smelt, stay at I, and Beheading stops at V, where it already drops a head every time
 - Rolls are weighted by each enchantment's vanilla rarity, so Efficiency and Sharpness are common and Mending is rare
 - A new modifier has to be compatible with the ones the tool already has, just like vanilla: a tool never gets both Sharpness and Smite, or Fortune and Silk Touch
 - A tool only rolls modifiers that suit it (vanilla axes can take Sharpness, so these can too)
@@ -95,9 +96,11 @@
 | Sword, Spear | Fire Aspect, Knockback, Looting, **Leeching** |
 | Sword | Sweeping Edge |
 | Spear | Lunge |
+| Claymore | **Beheading** (and nothing else but Unbreaking and Mending) |
 
 - **Auto-Smelt** (new): blocks drop what they'd smelt into, so iron ore gives iron ingots, and it works with Fortune. It can't go with Silk Touch
 - **Leeching** (new): heals you for 10% of the damage you deal per level, so all of it at X
+- **Beheading** (new): a mob you kill with the claymore has a 20% chance per level of dropping its head, so it always does at V. It covers every mob a charged creeper gets a head from (zombie, skeleton, wither skeleton, creeper, piglin), plus players and the Ender Dragon, and never doubles a head the mob already dropped. The heads are the `lemongritandgrind:gameplay/beheading` loot table, so datapacks can add more
 - The modifiers that can roll are the `lemongritandgrind:modifiers` enchantment tag, so datapacks can add or remove them
 - Every modifier changes how the tool looks, reworking a part of it in the spirit of Tinkers' Construct, and they all stack. Some reach a little past the tool's outline, so they read clearly even on thin heads:
   - **Sharpness** whitens and polishes the blade, **Smite** gilds its edge, and **Bane of Arthropods** sets a spider eye bulging out of half the crossguard (or the joint on other tools)
@@ -106,12 +109,13 @@
   - **Fortune** sets lapis gems all over the head, and **Silk Touch** gives it a silken sheen
   - **Efficiency** winds sparking redstone wire down the whole handle, **Sweeping Edge** wraps the sword's grip in a trailing wind, and **Lunge** adds prismarine fins to the top of the spear's shaft
   - **Unbreaking** reinforces the whole handle with thick obsidian bands, and **Mending** makes experience glow out of the end of the handle
+  - **Beheading** runs blood down the claymore's edge, dripping off it
 
 ### Modifier Config
 - Set by the server and synced to players (`lemongritandgrind-synced.toml`). Turning a modifier off stops tools rolling it from then on; tools that already have it keep it
-- Modifiers that change drops each have their own switch: `autoSmelt`, `silkTouch`, `fortune`, `looting` and `fireAspect`
+- Modifiers that change drops each have their own switch: `autoSmelt`, `silkTouch`, `fortune`, `looting`, `beheading` and `fireAspect`
 - Any other modifier can be turned off by adding its id to `disabledModifiers`, such as `"minecraft:mending"`
-- `multilevelMaxLevel` (1 to 10, default 10): the highest level a modifier with more than one level can reach. A modifier whose vanilla max is already higher keeps that instead
+- `multilevelMaxLevel` (1 to 10, default 10): the highest level a modifier with more than one level can reach. A modifier whose vanilla max is already higher keeps that instead, and Beheading always stops at V
 
 ## License
 Lemon Grit and Grind is licensed under the [MIT License](LICENSE.md).

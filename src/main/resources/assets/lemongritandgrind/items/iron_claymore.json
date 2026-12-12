@@ -1,0 +1,47 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lemongritandgrind:item/iron_claymore"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "lemongritandgrind:beheading",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/claymore/beheading"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:unbreaking",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/claymore/unbreaking"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "lemongritandgrind:has_modifier",
+        "modifier": "minecraft:mending",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "lemongritandgrind:item/modifier/claymore/mending"
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

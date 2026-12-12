@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:claymore_pattern",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials",
+    "#minecraft:copper_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:copper_claymore_head"
+  }
+}

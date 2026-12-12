@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "lemongritandgrind:claymore_pattern",
+    "#minecraft:iron_tool_materials",
+    "#minecraft:iron_tool_materials",
+    "#minecraft:iron_tool_materials",
+    "#minecraft:iron_tool_materials"
+  ],
+  "result": {
+    "id": "lemongritandgrind:iron_claymore_head"
+  }
+}

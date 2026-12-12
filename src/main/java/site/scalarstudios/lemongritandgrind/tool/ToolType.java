@@ -13,7 +13,9 @@ public enum ToolType {
     SHOVEL("shovel", 1.5F, -3.0F),
     HOE("hoe", 0.0F, -1.0F),
     SWORD("sword", 3.0F, -2.4F),
-    SPEAR("spear", 0.0F, 0.0F);
+    SPEAR("spear", 0.0F, 0.0F),
+    // A two-handed sword: harder, slower hits than the sword's, for about the same damage over time
+    CLAYMORE("claymore", 5.0F, -2.8F);
 
     private final String name;
     private final float attackDamageBaseline;
@@ -31,18 +33,18 @@ public enum ToolType {
 
     /**
      * @return whether the tool earns experience from breaking blocks and its right-click action: every tool but the
-     * sword and spear
+     * sword, spear and claymore
      */
     public boolean earnsFromBlocks() {
-        return this != SWORD && this != SPEAR;
+        return this != SWORD && this != SPEAR && this != CLAYMORE;
     }
 
     /**
-     * @return whether the tool earns experience from hitting mobs: the sword and spear, and the axe, which is a weapon
-     * as much as a tool
+     * @return whether the tool earns experience from hitting mobs: the sword, spear and claymore, and the axe, which is
+     * a weapon as much as a tool
      */
     public boolean earnsFromHits() {
-        return this == SWORD || this == SPEAR || this == AXE;
+        return this == SWORD || this == SPEAR || this == CLAYMORE || this == AXE;
     }
 
     /**
@@ -63,7 +65,7 @@ public enum ToolType {
             case AXE -> properties.axe(material, this.attackDamageBaseline, this.attackSpeedBaseline);
             case SHOVEL -> properties.shovel(material, this.attackDamageBaseline, this.attackSpeedBaseline);
             case HOE -> properties.hoe(material, this.attackDamageBaseline, this.attackSpeedBaseline);
-            case SWORD -> properties.sword(material, this.attackDamageBaseline, this.attackSpeedBaseline);
+            case SWORD, CLAYMORE -> properties.sword(material, this.attackDamageBaseline, this.attackSpeedBaseline);
             case SPEAR -> {
                 ToolHead.SpearStats s = head.spearStats();
                 yield properties.spear(material, s.attackDuration(), s.damageMultiplier(), s.delay(), s.dismountTime(), s.dismountThreshold(),

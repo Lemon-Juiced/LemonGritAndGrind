@@ -9,11 +9,9 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import org.jspecify.annotations.Nullable;
 import site.scalarstudios.lemongritandgrind.LemonGritAndGrind;
 import site.scalarstudios.lemongritandgrind.item.HeadedToolItem;
 import site.scalarstudios.lemongritandgrind.item.component.ToolProgress;
@@ -21,14 +19,15 @@ import site.scalarstudios.lemongritandgrind.modifier.Modifiers;
 
 /**
  * The /lgag command, for testing and for servers. Needs cheats (permission level 2), like /enchant.
- * - /lgag lvlup: levels up the tool in your main hand and rolls it a modifier, as if it had earned the experience
- * - /lgag maxlvlup: levels the tool up until it can't gain any more modifiers, every one it can have at its max level
+ * - /lgag lvlup: levels up the tool in your main hand, as if it had earned the experience, giving it upgrade points
+ * - /lgag maxlvlup: levels the tool up until it has the points to buy its whole upgrade tree, down the dearest branch of
+ *   every fork
  */
 @EventBusSubscriber(modid = LemonGritAndGrind.MODID)
 public class LemonGritAndGrindCommands {
     private static final SimpleCommandExceptionType ERROR_ALREADY_MAXED = new SimpleCommandExceptionType(Component.translatable("commands.lemongritandgrind.maxlvlup.already_maxed"));
-    // A stop in case a datapack makes the modifiers endless, such as one with a huge max level
-    private static final int MAX_LEVEL_UPS = 1000;
+    // A stop in case a datapack makes the tree endless, such as one with a huge max level
+    private static final int MAX_LEVEL_UPS = 10000;
     private static final SimpleCommandExceptionType ERROR_NO_TOOL = new SimpleCommandExceptionType(Component.translatable("commands.lemongritandgrind.no_tool"));
 
     @SubscribeEvent
@@ -46,30 +45,31 @@ public class LemonGritAndGrindCommands {
     private static int levelUp(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ItemStack tool = heldTool(player);
-        Modifiers.Gained gained = levelUpOnce(tool, player);
+        levelUpOnce(tool, player);
         int level = HeadedToolItem.getProgress(tool).level();
+        int points = Modifiers.availablePoints(tool, player.registryAccess());
         Component name = tool.getHoverName();
-        source.sendSuccess(() -> gained == null
-                ? Component.translatable("commands.lemongritandgrind.lvlup.no_modifier", name, level)
-                : Component.translatable("commands.lemongritandgrind.lvlup", name, level, Enchantment.getFullname(gained.modifier(), gained.level())), true);
+        source.sendSuccess(() -> Component.translatable("commands.lemongritandgrind.lvlup", name, level, points), true);
         return level;
     }
 
     private static int maxLevelUp(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ItemStack tool = heldTool(player);
-        if (!Modifiers.canGain(tool, player.level())) {
+        int needed = Modifiers.fullTreeCost(tool, player.registryAccess()) - Modifiers.earnedPoints(tool);
+        if (needed <= 0) {
             throw ERROR_ALREADY_MAXED.create();
         }
         int levelUps = 0;
-        while (levelUps < MAX_LEVEL_UPS && Modifiers.canGain(tool, player.level())) {
+        while (levelUps < MAX_LEVEL_UPS && Modifiers.earnedPoints(tool) < Modifiers.fullTreeCost(tool, player.registryAccess())) {
             levelUpOnce(tool, player);
             levelUps++;
         }
         int level = HeadedToolItem.getProgress(tool).level();
         int times = levelUps;
+        int points = Modifiers.availablePoints(tool, player.registryAccess());
         Component name = tool.getHoverName();
-        source.sendSuccess(() -> Component.translatable("commands.lemongritandgrind.maxlvlup", name, times, level), true);
+        source.sendSuccess(() -> Component.translatable("commands.lemongritandgrind.maxlvlup", name, times, level, points), true);
         return level;
     }
 
@@ -87,11 +87,9 @@ public class LemonGritAndGrindCommands {
 
     /**
      * Gives the tool exactly the experience it still needs, so it levels up the same way it would from use
-     *
-     * @return the modifier it gained, or null if it couldn't gain one
      */
-    private static Modifiers.@Nullable Gained levelUpOnce(ItemStack tool, ServerPlayer player) {
+    private static void levelUpOnce(ItemStack tool, ServerPlayer player) {
         ToolProgress progress = HeadedToolItem.getProgress(tool);
-        return HeadedToolItem.addExperience(tool, player, progress.experienceToNextLevel() - progress.experience());
+        HeadedToolItem.addExperience(tool, player, progress.experienceToNextLevel() - progress.experience());
     }
 }

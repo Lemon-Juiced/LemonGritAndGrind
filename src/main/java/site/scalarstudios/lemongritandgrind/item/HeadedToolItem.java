@@ -37,17 +37,24 @@ import site.scalarstudios.lemongritandgrind.tool.ToolHead;
 import site.scalarstudios.lemongritandgrind.tool.ToolType;
 
 import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 
 /**
  * A tool with a head that earns experience as it's used. There's one of these items for every tool type and head (such
- * as copper_pickaxe), each set up like the vanilla tool of that tier. Swapping the head at the Tool Forge turns the
- * tool into the item for its new head, keeping its level, experience, enchantments and name.
+ * as copper_pickaxe), each set up like the vanilla tool of that tier. Swapping the head at the Smithing Table turns the
+ * tool into the item for its new head, keeping its level, experience, upgrades and name.
+ *
+ * Every level up gives the tool upgrade points, and Shift + Right Click with it opens its upgrade tree, where the points
+ * buy modifiers (see Modifiers).
  *
  * These tools never break. Like an Elytra, a tool stops at its last point of durability and is broken: it mines like a
  * bare hand, hits like a fist, can't use its right-click, earns no experience and its modifiers do nothing, except
  * Mending, so it can still mend itself. Repairing it in an anvil with its head's material brings it back.
  */
 public class HeadedToolItem extends Item {
+    // Opens the upgrade screen for the tool in a hand. Set by the client, so this class never touches client code
+    private static BiConsumer<Player, InteractionHand> upgradeScreenOpener = (player, hand) -> {};
+
     private final ToolType type;
     private final ToolHead head;
 
@@ -63,6 +70,25 @@ public class HeadedToolItem extends Item {
 
     public ToolHead getHead() {
         return this.head;
+    }
+
+    public static void setUpgradeScreenOpener(BiConsumer<Player, InteractionHand> opener) {
+        upgradeScreenOpener = opener;
+    }
+
+    /**
+     * Shift + Right Click opens the tool's upgrade tree, wherever the player is looking, broken or not
+     *
+     * @return whether the screen was opened
+     */
+    private static boolean openUpgrades(Level level, @Nullable Player player, InteractionHand hand) {
+        if (player == null || !player.isSecondaryUseActive()) {
+            return false;
+        }
+        if (level.isClientSide()) {
+            upgradeScreenOpener.accept(player, hand);
+        }
+        return true;
     }
 
     /**
@@ -101,10 +127,13 @@ public class HeadedToolItem extends Item {
     }
 
     /**
-     * A broken spear can't charge
+     * Shift + Right Click opens the upgrade tree. Otherwise a broken spear can't charge
      */
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (openUpgrades(level, player, hand)) {
+            return InteractionResult.SUCCESS;
+        }
         return isBroken(player.getItemInHand(hand)) ? InteractionResult.PASS : super.use(level, player, hand);
     }
 
@@ -172,13 +201,17 @@ public class HeadedToolItem extends Item {
 
     /**
      * Gives back the damage of a tool that lost it entirely, which stopped it taking durability damage. Head swaps used
-     * to do this
+     * to do this. Also clears the modifiers a tool from before the upgrade tree had switched off: they were never paid
+     * for, so the tool keeps those points to spend
      */
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         super.inventoryTick(stack, level, owner, slot);
         if (stack.get(DataComponents.DAMAGE) == null && stack.get(DataComponents.MAX_DAMAGE) != null) {
             stack.set(DataComponents.DAMAGE, 0);
+        }
+        if (stack.has(LemonGritAndGrindComponents.SWITCHED_OFF_MODIFIERS.get())) {
+            stack.remove(LemonGritAndGrindComponents.SWITCHED_OFF_MODIFIERS.get());
         }
     }
 
@@ -215,6 +248,10 @@ public class HeadedToolItem extends Item {
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        // Shift + Right Click on a block opens the upgrade tree too, rather than stripping or tilling it
+        if (openUpgrades(context.getLevel(), context.getPlayer(), context.getHand())) {
+            return InteractionResult.SUCCESS;
+        }
         if (isBroken(context.getItemInHand())) {
             return InteractionResult.PASS;
         }
@@ -226,36 +263,28 @@ public class HeadedToolItem extends Item {
     }
 
     /**
-     * Gives a tool experience, letting its owner know if that takes it up a level
+     * Gives a tool experience, letting its owner know if that takes it up a level. Each level gained earns the tool
+     * upgrade points, which are worked out from its level rather than stored
      *
      * @param stack the tool
      * @param owner the entity using it
      * @param amount the experience to add
-     * @return the last modifier the tool gained, or null if it didn't level up or couldn't gain one
+     * @return the number of levels the tool gained
      */
-    public static Modifiers.@Nullable Gained addExperience(ItemStack stack, LivingEntity owner, int amount) {
+    public static int addExperience(ItemStack stack, LivingEntity owner, int amount) {
         if (!(owner.level() instanceof ServerLevel level) || stack.isEmpty()) {
-            return null;
+            return 0;
         }
         ToolProgress before = getProgress(stack);
         ToolProgress after = before.withExperience(amount);
         stack.set(LemonGritAndGrindComponents.TOOL_PROGRESS.get(), after);
-        if (after.level() <= before.level()) {
-            return null;
-        }
-
-        // Every level gained rolls a modifier
-        Modifiers.Gained gained = null;
-        for (int i = before.level(); i < after.level(); i++) {
-            Modifiers.Gained rolled = Modifiers.roll(stack, level, owner.getRandom());
-            if (rolled != null) {
-                gained = rolled;
-            }
+        int gained = after.level() - before.level();
+        if (gained <= 0) {
+            return 0;
         }
         if (owner instanceof Player player) {
-            Component message = gained == null
-                    ? Component.translatable("message.lemongritandgrind.level_up", stack.getHoverName(), after.level())
-                    : Component.translatable("message.lemongritandgrind.level_up_modifier", stack.getHoverName(), after.level(), Enchantment.getFullname(gained.modifier(), gained.level()));
+            Component message = Component.translatable("message.lemongritandgrind.level_up", stack.getHoverName(), after.level(),
+                    Modifiers.availablePoints(stack, level.registryAccess()));
             player.sendOverlayMessage(message.copy().withStyle(ChatFormatting.GOLD));
             level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5F, 1.2F);
         }
@@ -263,7 +292,7 @@ public class HeadedToolItem extends Item {
     }
 
     /**
-     * Modifiers only come from levelling, so the enchanting table offers nothing for these tools
+     * Modifiers only come from upgrade points, so the enchanting table offers nothing for these tools
      */
     @Override
     public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
@@ -271,7 +300,7 @@ public class HeadedToolItem extends Item {
     }
 
     /**
-     * Modifiers only come from levelling, so enchanted books can't be put on these tools in an anvil
+     * Modifiers only come from upgrade points, so enchanted books can't be put on these tools in an anvil
      */
     @Override
     public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
@@ -296,11 +325,13 @@ public class HeadedToolItem extends Item {
             }
         }
 
-        // Switched on modifiers show as enchantments; the switched off ones are listed here
-        for (Modifiers.Entry entry : Modifiers.entries(stack)) {
-            if (!entry.on()) {
-                builder.accept(Component.translatable("tooltip.lemongritandgrind.modifier_off", Enchantment.getFullname(entry.modifier(), entry.level())).withStyle(ChatFormatting.DARK_GRAY));
-            }
+        // The modifiers bought show as enchantments; this is what's left to spend
+        HolderLookup.Provider registries = context.registries();
+        if (registries != null) {
+            int points = Modifiers.availablePoints(stack, registries);
+            builder.accept(Component.translatable("tooltip.lemongritandgrind.points", points)
+                    .withStyle(points > 0 ? ChatFormatting.AQUA : points < 0 ? ChatFormatting.RED : ChatFormatting.GRAY));
+            builder.accept(Component.translatable("tooltip.lemongritandgrind.open_upgrades").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }

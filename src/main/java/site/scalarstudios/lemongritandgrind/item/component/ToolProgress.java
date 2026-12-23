@@ -28,8 +28,8 @@ public record ToolProgress(int level, int experience) {
     );
 
     // Experience for the first level up, and the most any level ever takes
-    private static final double FIRST_LEVEL = 8.0;
-    private static final double MOST_PER_LEVEL = 1000.0;
+    private static final double FIRST_LEVEL = 4.0;
+    private static final double MOST_PER_LEVEL = 500.0;
 
     /**
      * @return the experience needed to go from this level to the next
@@ -39,9 +39,9 @@ public record ToolProgress(int level, int experience) {
     }
 
     /**
-     * A logistic curve: 8 experience for the first level, roughly doubling for the first few levels (8, 16, 31, 61,
-     * 114, 205), then growing by less each level (340, 508, 674, 805, 891, 942) and levelling off just under 1000, so
-     * a tool never needs more than 1000 blocks or hits for a level
+     * A logistic curve: 4 experience for the first level, roughly doubling for the first few levels (4, 8, 16, 30,
+     * 57, 103), then growing by less each level (170, 254, 337, 403, 446, 471) and levelling off just under 500, so
+     * a tool never needs more than 500 blocks or hits for a level
      */
     private static int experienceToNextLevel(int level) {
         double growth = MOST_PER_LEVEL / FIRST_LEVEL - 1.0;

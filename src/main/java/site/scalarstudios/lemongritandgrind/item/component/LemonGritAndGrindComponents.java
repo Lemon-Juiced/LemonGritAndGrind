@@ -17,7 +17,8 @@ public class LemonGritAndGrindComponents {
             builder -> builder.persistent(ToolProgress.CODEC).networkSynchronized(ToolProgress.STREAM_CODEC)
     );
 
-    // Modifiers the player has switched off at the Tool Forge, with their levels. They do nothing while they're here
+    // Modifiers switched off at the Tool Forge, from before the upgrade tree. Only kept so those tools still load: a
+    // tool drops it the first time it's in an inventory (see HeadedToolItem.inventoryTick)
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemEnchantments>> SWITCHED_OFF_MODIFIERS = COMPONENTS.registerComponentType(
             "switched_off_modifiers",
             builder -> builder.persistent(ItemEnchantments.CODEC).networkSynchronized(ItemEnchantments.STREAM_CODEC)

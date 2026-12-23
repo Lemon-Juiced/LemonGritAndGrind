@@ -13,9 +13,11 @@ import site.scalarstudios.lemongritandgrind.config.LemonGritAndGrindConfig;
 import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindCreativeTabs;
 import site.scalarstudios.lemongritandgrind.item.LemonGritAndGrindItems;
 import site.scalarstudios.lemongritandgrind.item.component.LemonGritAndGrindComponents;
-import site.scalarstudios.lemongritandgrind.menu.LemonGritAndGrindMenuTypes;
 import site.scalarstudios.lemongritandgrind.modifier.LemonGritAndGrindLootModifiers;
 import site.scalarstudios.lemongritandgrind.modifier.ModifierConfig;
+import site.scalarstudios.lemongritandgrind.network.UpgradePayload;
+import site.scalarstudios.lemongritandgrind.recipe.LemonGritAndGrindRecipes;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 @Mod(LemonGritAndGrind.MODID)
 public class LemonGritAndGrind {
@@ -23,18 +25,19 @@ public class LemonGritAndGrind {
 
     public LemonGritAndGrind(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerPayloads);
 
         // Startup config, read before datapacks load so it can turn ore generation off
         modContainer.registerConfig(ModConfig.Type.STARTUP, LemonGritAndGrindConfig.SPEC);
 
-        // Config for which modifiers tools can roll, set by the server and synced to players
+        // Config for upgrade points and which modifiers tools can buy, set by the server and synced to players
         modContainer.registerConfig(ModConfig.Type.SYNCED, ModifierConfig.SPEC);
 
-        // Register Data Components, Blocks, Items, Menus, Conditions and Loot Modifiers
+        // Register Data Components, Blocks, Items, Recipes, Conditions and Loot Modifiers
         LemonGritAndGrindComponents.register(modEventBus);
         LemonGritAndGrindBlocks.register(modEventBus);
         LemonGritAndGrindItems.register(modEventBus);
-        LemonGritAndGrindMenuTypes.register(modEventBus);
+        LemonGritAndGrindRecipes.register(modEventBus);
         LemonGritAndGrindConditions.register(modEventBus);
         LemonGritAndGrindLootModifiers.register(modEventBus);
 
@@ -49,4 +52,11 @@ public class LemonGritAndGrind {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}
+
+    /**
+     * Registers the packet the upgrade screen sends to buy and refund upgrades
+     */
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToServer(UpgradePayload.TYPE, UpgradePayload.STREAM_CODEC, UpgradePayload::handle);
+    }
 }

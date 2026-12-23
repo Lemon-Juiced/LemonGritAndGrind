@@ -23,7 +23,7 @@ public class LemonGritAndGrindTags {
     }
 
     public static class Enchantments {
-        // The enchantments tools can gain as modifiers when they level up
+        // The enchantments tools can buy as modifiers with their upgrade points
         public static final TagKey<Enchantment> MODIFIERS = TagKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, "modifiers"));
     }
 
@@ -32,6 +32,9 @@ public class LemonGritAndGrindTags {
         public static final TagKey<Item> FLINT_TOOL_MATERIALS = tag("flint_tool_materials");
         public static final TagKey<Item> BRONZE_TOOL_MATERIALS = tag("bronze_tool_materials");
         public static final TagKey<Item> STEEL_TOOL_MATERIALS = tag("steel_tool_materials");
+
+        // What fits a new head on at the Smithing Table, in the template slot: just a Stick
+        public static final TagKey<Item> HEAD_BINDINGS = tag("head_bindings");
 
         private static TagKey<Item> tag(String name) {
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, name));

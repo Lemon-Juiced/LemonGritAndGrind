@@ -3,9 +3,9 @@ package site.scalarstudios.lemongritandgrind.client;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -13,7 +13,6 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -92,10 +91,10 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, FORGE_WIDTH, FORGE_HEIGHT, 256, 256);
-        extractPanel(graphics, mouseX, mouseY);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, FORGE_WIDTH, FORGE_HEIGHT, 256, 256);
+        extractPanel(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     private void extractPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -122,7 +121,7 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
         graphics.text(this.font, Component.translatable("container.lemongritandgrind.tool_forge.modifiers"), x + 8, y + 6, LABEL, false);
 
         List<Modifiers.Entry> entries = entries();
-        this.firstRow = Mth.clamp(this.firstRow, 0, Math.max(0, entries.size() - VISIBLE_ROWS));
+        this.firstRow = Math.clamp(this.firstRow, 0, Math.max(0, entries.size() - VISIBLE_ROWS));
         if (entries.isEmpty()) {
             Component hint = Component.translatable(tool().isEmpty() ? "container.lemongritandgrind.tool_forge.no_tool" : "container.lemongritandgrind.tool_forge.no_modifiers");
             graphics.textWithWordWrap(this.font, hint, x + 8, y + ROWS_TOP + 2, w - 16, LABEL, false);
@@ -139,7 +138,7 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
             boolean blocked = !entry.on() && Modifiers.clash(tool(), entry.modifier()) != null;
 
             Identifier sprite = blocked ? BUTTON_DISABLED : index == hovered ? BUTTON_HIGHLIGHTED : BUTTON;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, rowX, rowY, rowWidth, ROW_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, rowX, rowY, rowWidth, ROW_HEIGHT);
 
             // A light on the left shows whether the modifier is on
             graphics.fill(rowX + 4, rowY + 5, rowX + 8, rowY + 9, entry.on() ? ON_LIGHT : OFF_LIGHT);
@@ -155,8 +154,12 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        extractModifierTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+    }
+
+    private void extractModifierTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         List<Modifiers.Entry> entries = entries();
         int index = rowAt(mouseX, mouseY, entries.size());
         if (index < 0) {
@@ -184,7 +187,7 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
                 lines.addAll(this.font.split(Component.translatable("container.lemongritandgrind.tool_forge.blocks", names).withStyle(ChatFormatting.RED), 180));
             }
         }
-        graphics.setTooltipForNextFrame(this.font, lines, mouseX, mouseY);
+        graphics.setTooltipForNextFrame(lines, mouseX, mouseY);
     }
 
     @Override
@@ -194,7 +197,7 @@ public class ToolForgeScreen extends AbstractContainerScreen<ToolForgeMenu> {
         if (index >= 0) {
             Modifiers.Entry entry = entries.get(index);
             if (entry.on() || Modifiers.clash(tool(), entry.modifier()) == null) {
-                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, index);
             }
             return true;

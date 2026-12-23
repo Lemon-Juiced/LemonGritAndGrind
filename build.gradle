@@ -75,14 +75,14 @@ configurations {
 
 dependencies {
     // QoL For Testing
-    implementation "curse.maven:jade-324717:9042207" // Jade
-    implementation "curse.maven:jei-238222:9789983" // JEI
-    implementation "curse.maven:mezz-config-1689768:9527945" // Mezz Config (required by JEI)
+    implementation "curse.maven:jade-324717:10398159" // Jade
+    implementation "curse.maven:jei-238222:10467788" // JEI
+    implementation "curse.maven:mezz-config-1689768:10459390" // Mezz Config (required by JEI)
 
     // Optional compat: tools earn experience for every block LiteMiner vein mines
-    implementation "curse.maven:liteminer-1133225:9119252" // LiteMiner
-    implementation "curse.maven:amber-lib-1139910:9058821" // Amber (required by LiteMiner, and its events)
-    runtimeOnly "curse.maven:konfig-1479633:9515374" // Konfig (required by LiteMiner)
+    // Compile only until LiteMiner is out for 26.4.1: these are the 26.3 builds
+    compileOnly "curse.maven:liteminer-1133225:9119252" // LiteMiner
+    compileOnly "curse.maven:amber-lib-1139910:9058821" // Amber (LiteMiner's events)
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

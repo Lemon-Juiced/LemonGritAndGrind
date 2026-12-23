@@ -1,8 +1,8 @@
 # Lemon Grit and Grind
-***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.3+***
+***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.4.1+***
 
 ## Requirements
-- [NeoForge](https://neoforged.net/) for Minecraft 26.3+
+- [NeoForge](https://neoforged.net/) for Minecraft 26.4.1+
 
 ## Overview
 - Tools earn **experience** as you use them and **level up** over time

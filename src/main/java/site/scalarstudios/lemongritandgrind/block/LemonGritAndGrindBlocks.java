@@ -2,7 +2,7 @@ package site.scalarstudios.lemongritandgrind.block;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -23,7 +23,7 @@ public class LemonGritAndGrindBlocks {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2.5F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .ignitedByLava());
 
     // Tin Ore, found alongside copper and mined with a Copper head or better
@@ -37,7 +37,7 @@ public class LemonGritAndGrindBlocks {
             .instrument(NoteBlockInstrument.BASEDRUM)
             .requiresCorrectToolForDrops()
             .strength(4.5F, 3.0F)
-            .sound(SoundType.DEEPSLATE));
+            .sound(BlockSoundSets.DEEPSLATE));
 
     // Storage blocks for raw tin and tin ingots
     public static final DeferredBlock<Block> RAW_TIN_BLOCK = registerBlock("raw_tin_block", Block::new, () -> BlockBehaviour.Properties.of()
@@ -49,7 +49,7 @@ public class LemonGritAndGrindBlocks {
             .mapColor(MapColor.METAL)
             .requiresCorrectToolForDrops()
             .strength(3.0F, 6.0F)
-            .sound(SoundType.METAL));
+            .sound(BlockSoundSets.METAL));
 
     // Manganese Ore, found a little deeper than tin and mined with a Bronze head or better
     public static final DeferredBlock<Block> MANGANESE_ORE = registerBlock("manganese_ore", Block::new, () -> BlockBehaviour.Properties.of()
@@ -62,7 +62,7 @@ public class LemonGritAndGrindBlocks {
             .instrument(NoteBlockInstrument.BASEDRUM)
             .requiresCorrectToolForDrops()
             .strength(4.5F, 3.0F)
-            .sound(SoundType.DEEPSLATE));
+            .sound(BlockSoundSets.DEEPSLATE));
 
     // Storage blocks for raw manganese and manganese ingots
     public static final DeferredBlock<Block> RAW_MANGANESE_BLOCK = registerBlock("raw_manganese_block", Block::new, () -> BlockBehaviour.Properties.of()
@@ -74,7 +74,7 @@ public class LemonGritAndGrindBlocks {
             .mapColor(MapColor.COLOR_PINK)
             .requiresCorrectToolForDrops()
             .strength(5.0F, 6.0F)
-            .sound(SoundType.METAL));
+            .sound(BlockSoundSets.METAL));
 
     /**
      * Registers a block along with the item that places it

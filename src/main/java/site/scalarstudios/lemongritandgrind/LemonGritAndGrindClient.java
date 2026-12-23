@@ -1,44 +1,34 @@
 package site.scalarstudios.lemongritandgrind;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.lemongritandgrind.client.HasModifier;
 import site.scalarstudios.lemongritandgrind.client.ToolForgeScreen;
 import site.scalarstudios.lemongritandgrind.menu.LemonGritAndGrindMenuTypes;
 
 @Mod(value = LemonGritAndGrind.MODID, dist = Dist.CLIENT)
-
-@EventBusSubscriber(modid = LemonGritAndGrind.MODID, value = Dist.CLIENT)
 public class LemonGritAndGrindClient {
-    public LemonGritAndGrindClient(ModContainer container) {}
+    // The Tool Forge's screen
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(LemonGritAndGrind.MODID);
 
-    @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {}
+    // The item model condition tools use to draw an overlay for each modifier they have
+    private static final DeferredRegister<MapCodec<? extends ConditionalItemModelProperty>> CONDITIONAL_PROPERTIES =
+            DeferredRegister.create(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, LemonGritAndGrind.MODID);
 
-    /**
-     * Registers the Tool Forge's screen
-     *
-     * @param event the event to register menu screens with
-     */
-    @SubscribeEvent
-    static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(LemonGritAndGrindMenuTypes.TOOL_FORGE.get(), ToolForgeScreen::new);
+    static {
+        MENU_SCREENS.registerScreen(LemonGritAndGrindMenuTypes.TOOL_FORGE, ToolForgeScreen::new);
+        CONDITIONAL_PROPERTIES.register("has_modifier", () -> HasModifier.MAP_CODEC);
     }
 
-    /**
-     * Registers the item model condition tools use to draw an overlay for each modifier they have
-     *
-     * @param event the event to register item model conditions with
-     */
-    @SubscribeEvent
-    static void onRegisterConditionalItemModelProperties(RegisterConditionalItemModelPropertyEvent event) {
-        event.register(Identifier.fromNamespaceAndPath(LemonGritAndGrind.MODID, "has_modifier"), HasModifier.MAP_CODEC);
+    public LemonGritAndGrindClient(IEventBus modEventBus, ModContainer container) {
+        MENU_SCREENS.register(modEventBus);
+        CONDITIONAL_PROPERTIES.register(modEventBus);
     }
 }

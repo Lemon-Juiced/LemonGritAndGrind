@@ -1,5 +1,5 @@
 # Lemon Grit and Grind
-***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.3+***
+***Tools that grow with you: earn experience, level up and pick up modifiers, for Minecraft 26.4.1+***
 
 Craft one tool and keep it. Every block it's made for and every hit that lands earns it **experience**, and every **level up** rolls a random **modifier** onto it. Better heads are unlocked by levelling, so a tool has to prove itself before it can be upgraded.
 

@@ -15,7 +15,7 @@ public class LemonGritAndGrindItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LemonGritAndGrind.MODID);
 
     // Tools, one item per tool type and head (such as copper_pickaxe). Every tool is crafted with a Flint head and
-    // moves up a head at a time at the Smithing Table
+    // moves up a head at a time in a crafting grid
     public static final Map<ToolType, Map<ToolHead, DeferredItem<HeadedToolItem>>> TOOLS = registerTools();
 
     // Tool Heads, one for each tool and each step up from Flint (such as copper_pickaxe_head), each fitting only its own tool

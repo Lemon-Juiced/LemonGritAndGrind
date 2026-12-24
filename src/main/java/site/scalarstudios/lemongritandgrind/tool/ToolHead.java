@@ -9,7 +9,7 @@ import site.scalarstudios.lemongritandgrind.LemonGritAndGrindTags;
 
 /**
  * The heads a tool can carry, in the order they unlock. A tool starts with a Flint head and can only move up one step
- * at a time, at the Smithing Table, and only once it has reached the head's required level. The head sets the tool's mining
+ * at a time, in a crafting grid, and only once it has reached the head's required level. The head sets the tool's mining
  * tier, speed, durability and damage, and is kept separate from the tool's level, experience and modifiers.
  */
 public enum ToolHead {

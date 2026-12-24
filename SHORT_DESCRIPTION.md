@@ -5,7 +5,7 @@ Craft one tool and keep it. Every block it's made for and every hit that lands e
 
 ## Features
 - **Tools:** Pickaxe, Axe, Shovel, Hoe, Sword, Spear and the new **Claymore**, all starting with a **Flint** head
-- **Heads:** Upgrade from Flint to Copper, Bronze, Iron, Steel and Netherite at the **Smithing Table**, fitted on with a Stick, keeping the tool's level and upgrades
+- **Heads:** Upgrade from Flint to Copper, Bronze, Iron, Steel and Netherite in a **crafting grid** with a Stick, keeping the tool's level and upgrades
 - **Modifiers:** Vanilla enchantments, plus the new **Auto-Smelt**, **Leeching** and the Claymore's **Beheading**, and they can climb past their vanilla max, up to Sharpness X or Efficiency X
 - **Looks:** Every modifier reworks part of the tool's texture, and they all stack
 - **Upgrade tree:** Shift + Right Click to buy modifiers with points. Clashing ones fork (Sharpness or Smite, Fortune or Silk Touch), Mending costs extra, and every point refunds in full

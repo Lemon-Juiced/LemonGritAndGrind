@@ -1,0 +1,5 @@
+{
+  "type": "lemongritandgrind:head_swap",
+  "binding": "#lemongritandgrind:head_bindings",
+  "head": "lemongritandgrind:iron_pickaxe_head"
+}

@@ -33,7 +33,7 @@ public class LemonGritAndGrindTags {
         public static final TagKey<Item> BRONZE_TOOL_MATERIALS = tag("bronze_tool_materials");
         public static final TagKey<Item> STEEL_TOOL_MATERIALS = tag("steel_tool_materials");
 
-        // What fits a new head on at the Smithing Table, in the template slot: just a Stick
+        // What fits a new head on in a crafting grid, alongside the tool and head: just a Stick
         public static final TagKey<Item> HEAD_BINDINGS = tag("head_bindings");
 
         private static TagKey<Item> tag(String name) {

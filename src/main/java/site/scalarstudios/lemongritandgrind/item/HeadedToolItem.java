@@ -41,7 +41,7 @@ import java.util.function.BiConsumer;
 
 /**
  * A tool with a head that earns experience as it's used. There's one of these items for every tool type and head (such
- * as copper_pickaxe), each set up like the vanilla tool of that tier. Swapping the head at the Smithing Table turns the
+ * as copper_pickaxe), each set up like the vanilla tool of that tier. Swapping the head in a crafting grid turns the
  * tool into the item for its new head, keeping its level, experience, upgrades and name.
  *
  * Every level up gives the tool upgrade points, and Shift + Right Click with it opens its upgrade tree, where the points

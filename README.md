@@ -22,22 +22,22 @@
 - Tools never break. A tool that runs out of durability stops at its last point and is **Broken** (shown in red in its tooltip):
   - It mines like a bare hand, hits like a fist, can't strip, till or make paths, and earns no experience
   - Its modifiers do nothing, except Mending, so it can still mend itself
-  - Repair it in an anvil with its head's material (flint, copper, bronze, iron, steel or netherite), just like a vanilla tool. A new head at the Smithing Table also comes undamaged
+  - Repair it in an anvil with its head's material (flint, copper, bronze, iron, steel or netherite), just like a vanilla tool. A new head also comes undamaged
 
 ### Tool Heads
 - Every tool has a head that decides its mining tier, speed, **durability**, damage and repair material
 - Every tool has its own heads (Copper Pickaxe Head, Copper Axe Head and so on), and each head only fits its own tool
 - Heads are crafted with a **Pattern** for that tool and as much metal as the vanilla tool's head (pickaxe and axe 3, hoe and sword 2, shovel and spear 1), and the bigger Claymore takes 4. The pattern is given back, so each one only needs making once
 - Patterns are crafted in the tool's own shape, with paper in place of the head
-- Swap a head at the **Smithing Table**: a **Stick** in the template slot to fit it on with, the tool, and its next head. No smithing templates needed, and the Stick comes from the `lemongritandgrind:head_bindings` item tag, so datapacks can change it
+- Swap a head in any **crafting grid**, even the inventory's: the tool, its next head and a **Stick** to fit it on with, in any arrangement. No Smithing Table or iron needed, and the Stick comes from the `lemongritandgrind:head_bindings` item tag, so datapacks can change it
 - A head can only be swapped for the next one up the ladder, and only once the tool has reached the head's level: one level per head
 - Changing a head never resets the tool's level, experience or upgrades, and the new head comes undamaged
 - The tool's texture and name change to match its head
 
 | Level | Head | Made from | Mines like | Durability |
 |---|---|---|---|---|
-| 1 | **Flint** | The head every tool is crafted with | Wood | 100 |
-| 2 | **Copper** | Copper Ingots | Copper (adds iron, tin, copper and lapis ores) | 190 |
+| 1 | **Flint** | The head every tool is crafted with | Wood, plus copper ore | 100 |
+| 2 | **Copper** | Copper Ingots | Copper (adds iron, tin and lapis ores) | 190 |
 | 3 | **Bronze** | Bronze Ingots | Copper, plus manganese ore | 225 |
 | 4 | **Iron** | Iron Ingots | Iron | 250 |
 | 5 | **Steel** | Steel Ingots | Diamond, taking its place | 1561 |

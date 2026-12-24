@@ -5,7 +5,7 @@ import site.scalarstudios.lemongritandgrind.tool.ToolHead;
 import site.scalarstudios.lemongritandgrind.tool.ToolType;
 
 /**
- * A head for one kind of tool (such as a Copper Pickaxe Head), put on that tool at the Smithing Table
+ * A head for one kind of tool (such as a Copper Pickaxe Head), put on that tool in a crafting grid
  */
 public class ToolHeadItem extends Item {
     private final ToolType type;

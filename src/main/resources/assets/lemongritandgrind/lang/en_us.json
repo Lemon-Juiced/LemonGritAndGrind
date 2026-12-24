@@ -109,7 +109,7 @@
   "tooltip.lemongritandgrind.broken": "Broken",
   "tooltip.lemongritandgrind.head": "Head: %s",
   "tooltip.lemongritandgrind.level": "Level %s (%s/%s XP)",
-  "tooltip.lemongritandgrind.next_head_ready": "Ready for a %s head at the Smithing Table",
+  "tooltip.lemongritandgrind.next_head_ready": "Ready for a %s head: craft it on with a Stick",
   "tooltip.lemongritandgrind.next_head_locked": "%s head at level %s",
   "message.lemongritandgrind.level_up": "%s reached level %s! Upgrade points: %s",
   "enchantment.lemongritandgrind.leeching": "Leeching",

@@ -1,6 +1,8 @@
 {
   "values": [
-    "#minecraft:incorrect_for_wooden_tool",
-    "#lemongritandgrind:needs_bronze_tool"
+    "#minecraft:needs_diamond_tool",
+    "#minecraft:needs_iron_tool",
+    "#lemongritandgrind:needs_bronze_tool",
+    "#lemongritandgrind:needs_copper_tool"
   ]
 }

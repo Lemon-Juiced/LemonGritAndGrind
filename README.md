@@ -36,8 +36,8 @@
 
 | Level | Head | Made from | Mines like | Durability |
 |---|---|---|---|---|
-| 1 | **Flint** | The head every tool is crafted with | Wood | 100 |
-| 2 | **Copper** | Copper Ingots | Copper (adds iron, tin, copper and lapis ores) | 190 |
+| 1 | **Flint** | The head every tool is crafted with | Wood, plus copper ore | 100 |
+| 2 | **Copper** | Copper Ingots | Copper (adds iron, tin and lapis ores) | 190 |
 | 3 | **Bronze** | Bronze Ingots | Copper, plus manganese ore | 225 |
 | 4 | **Iron** | Iron Ingots | Iron | 250 |
 | 5 | **Steel** | Steel Ingots | Diamond, taking its place | 1561 |
